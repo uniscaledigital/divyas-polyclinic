@@ -229,6 +229,15 @@ const pages: Record<string, string[]> = {
     "This site provides general information and cannot diagnose or treat you. Consult a qualified professional for individual advice. Do not use this form for emergencies.",
   ],
 };
+// Only the map pin is active. Phone and WhatsApp are placeholders.
+const contactIcons = `<div class="contact-icons">
+  <a class="pin" href="${c.maps}" target="_blank" rel="noopener noreferrer" aria-label="Open ${c.name} in Google Maps (new tab)">${icon("MapPin")}</a>
+  <span class="phone-icon">${icon("Phone")}</span>
+  <span class="whatsapp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3.7 16.8A9.5 9.5 0 1 1 7.3 20.3L2.3 21.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path fill="currentColor" d="M8.4 6.9c.4 0 .6.1.8.6l1 2.3c.1.3.1.5-.1.8l-.8 1c-.2.2-.1.4 0 .6.9 1.5 2 2.4 3.6 3.1.3.1.5.1.7-.2l1-1.3c.2-.3.4-.3.7-.2l2.3 1.1c.4.2.4.3.4.6 0 1.5-1.4 2.6-3 2.5-3.9-.4-8.9-5.2-8.9-8.4 0-1.3 1-2.6 1.8-2.6Z"/>
+  </svg></span>
+</div>`;
 const footer = `<footer><div class="wrap"><div><h3>${c.name}</h3><p>General medicine for Hanamkonda, Warangal and Kazipet.</p></div><div>${menu("")}</div><div>${link("/book", "Book Appointment")}${link("/contact", "Contact")}${link("/contact#location", "Location")}</div><div>${link(call, c.phone || "<span>Phone pending</span>")}${link(wa, c.whatsapp ? "WhatsApp" : "<span>WhatsApp pending</span>")}${ig}<p>${c.address}</p></div></div><div class="wrap legal">© ${new Date().getFullYear()} ${c.name}${link("/privacy", "Privacy Policy")}${link("/terms", "Terms and Conditions")}${link("/disclaimer", "Medical disclaimer")}</div></footer>`;
 for (const [path, [title, body]] of Object.entries(pages)) {
   const description =
@@ -241,7 +250,7 @@ for (const [path, [title, body]] of Object.entries(pages)) {
     `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | ${c.name}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${title} | ${c.name}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}/${c.exterior}">${live ? "" : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#6d0f72"><link rel="icon" href="/symbol.svg"><link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalClinic", name: c.name, logo: origin + "/logo.svg", address: c.address, url: origin, hasMap: c.maps })}</script></head><body>
  <a class="skip" href="#main">Skip to content</a><header><div class="wrap">${brand}${btn("/book", "Book a visit")}<button aria-label="Menu" aria-controls="nav" aria-expanded="false" id="toggle">${icon("Menu")}${icon("X")}</button><nav id="nav">${menu(path)}${book}</nav></div></header>
  <main id="main">${body.includes("<h1") ? "" : `<h1 class="wrap">${title}</h1>`}${body.startsWith("<") ? body : `<p class="wrap block">${body}</p>`}</main>
- ${path === "/contact" && c.phone && c.whatsapp ? `<aside>${link(call, icon("Phone") + "<span>Call clinic</span>")}${link(wa, icon("MessageCircle") + "<span>WhatsApp</span>")}</aside>` : ""}${footer}</body></html>`,
+ ${contactIcons}${footer}</body></html>`,
   );
 }
 save(

@@ -125,7 +125,7 @@ a {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-a:not(.btn, .brand, .instagram):after {
+a:not(.btn, .brand, .instagram, .pin):after {
   content: "";
   position: absolute;
   bottom: -3px;
@@ -536,14 +536,7 @@ footer .legal a {
 footer :focus-visible {
   outline-color: white;
 }
-aside {
-  position: fixed;
-  bottom: 12px;
-  right: 12px;
-  background: white;
-  padding: 10px;
-  z-index: 3;
-}
+
 @media (hover: hover) and (pointer: fine) {
   a:not(.btn, .brand, .instagram):hover:after {
     transform: scaleX(1);
@@ -1125,5 +1118,105 @@ figcaption:empty {
   footer a,
   .cards article a {
     min-height: 44px;
+  }
+}
+
+/* Keep the floating icons in a clear rail beside the page content. */
+:root {
+  --contact-size: clamp(38px, 4vw, 52px);
+  --contact-edge: max(env(safe-area-inset-right, 0px), clamp(6px, 1.4vw, 22px));
+  --contact-space: calc(var(--contact-size) + var(--contact-edge) + 8px);
+}
+.contact-icons {
+  position: fixed;
+  z-index: 4;
+  right: var(--contact-edge);
+  bottom: max(env(safe-area-inset-bottom, 0px), clamp(12px, 2.5vh, 24px));
+  display: grid;
+  gap: clamp(9px, 1.2vw, 15px);
+  pointer-events: none;
+  user-select: none;
+}
+.contact-icons > * {
+  display: grid;
+  place-items: center;
+  width: var(--contact-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  box-shadow: 0 4px 14px #27133724;
+}
+.contact-icons svg {
+  width: 46%;
+  height: 46%;
+}
+.contact-icons .pin {
+  pointer-events: auto;
+  background: var(--purple);
+}
+.contact-icons .pin:is(:hover, :active) {
+  background: #520a57;
+}
+.contact-icons .pin:focus-visible {
+  box-shadow: 0 0 0 4px white;
+}
+.contact-icons .phone-icon {
+  background: #2563eb;
+}
+.contact-icons .whatsapp {
+  background: #25d366;
+}
+.contact-icons .whatsapp svg {
+  width: 52%;
+  height: 52%;
+}
+@media (max-width: 1350px) {
+  main .wrap,
+  footer .wrap {
+    max-width: calc(100% - 2 * var(--contact-space));
+  }
+  #reviews .wrap {
+    max-width: min(1152px, 100% - 2 * var(--contact-space));
+  }
+}
+@media (max-width: 1000px) {
+  main .wrap,
+  footer .wrap,
+  #reviews .wrap {
+    width: auto;
+    max-width: none;
+    margin-left: 4%;
+    margin-right: var(--contact-space);
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --contact-size: 34px;
+  }
+  .lead .btn {
+    padding-inline: 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+@media (max-width: 350px) {
+  :root {
+    --contact-size: 31px;
+  }
+  .lead .btn {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .review-intro .btn {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 360px) {
+  :root {
+    --contact-size: 32px;
+  }
+  .contact-icons {
+    gap: 7px;
   }
 }
