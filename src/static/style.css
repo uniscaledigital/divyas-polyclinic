@@ -797,12 +797,55 @@ nav a:not(.btn) {
 .crop {
   border-radius: 24px;
 }
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.review-slider {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-block: 8px 24px;
   gap: 20px;
+  cursor: grab;
+}
+.review-slider.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.review-toggle {
+  display: block;
+  width: min(56%, 240px);
+  margin: 0 auto;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.review-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--line);
+}
+.review-progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.review-progress::-webkit-progress-value {
+  background: var(--purple);
+  border-radius: inherit;
+}
+.review-progress::-moz-progress-bar {
+  background: var(--purple);
+  border-radius: inherit;
 }
 .review {
+  flex: 0 0 calc(50% - 10px);
+  min-width: 0;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -845,9 +888,6 @@ nav a:not(.btn) {
   color: var(--ink);
 }
 @media (max-width: 1050px) {
-  .review-grid {
-    gap: 14px;
-  }
   .review {
     padding: 20px;
   }
@@ -861,11 +901,8 @@ nav a:not(.btn) {
     width: 90%;
   }
 
-  .review-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
   .review {
+    flex-basis: 100%;
     padding: 24px;
   }
   .review blockquote {
@@ -1220,6 +1257,9 @@ figcaption:empty {
   }
 }
 @media (max-width: 1000px) {
+  #reels .wrap {
+    margin-inline: var(--contact-space);
+  }
   main .wrap,
   footer .wrap,
   #reviews .wrap {

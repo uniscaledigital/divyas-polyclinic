@@ -135,7 +135,7 @@ ${primary(c.maps, "Read all reviews on Google")}</div>
 <div class="topics"><h3>What patients mention most</h3>
 <ul>${snapshot.topics.map(({ label, count }) => `<li><span>${label}</span><progress aria-hidden="true" max="${maximum}" value="${count}"></progress><span>${count}</span></li>`).join("")}</ul>
 <small>Number of Google reviews mentioning each topic, ${snapshot.date}.</small></div>
-</div><div class="review-grid">${snapshot.excerpts
+</div><div class="review-slider" id="review-slider" role="group" aria-label="Patient reviews" aria-roledescription="carousel" tabindex="0">${snapshot.excerpts
   .map(
     ({
       author,
@@ -146,6 +146,7 @@ ${primary(c.maps, "Read all reviews on Google")}</div>
 <blockquote cite="${c.maps}">“${quote}”</blockquote><figcaption><b>${author}</b><span>${topic} · Google</span></figcaption></figure>`,
   )
   .join("")}</div>
+<button class="review-toggle" type="button" aria-label="Pause automatic reviews"><progress class="review-progress" aria-hidden="true" value="1" max="3"></progress></button>
 </div></section>`;
 const band = (content: string) => `<div class="purple-band">${content}</div>`;
 const instagramButton = `<a class="instagram" href="${c.instagram}" aria-label="Visit ${c.doctor} on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg></a>`;

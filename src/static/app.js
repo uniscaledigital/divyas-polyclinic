@@ -32,6 +32,117 @@ document.addEventListener("keydown", (e) => {
     toggle.focus();
   }
 });
+const slider = get("review-slider");
+if (slider) {
+  const progress = document.querySelector(".review-progress");
+  const toggleReviews = document.querySelector(".review-toggle");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const count = slider.children.length;
+  // Pad the end with one viewport so the last slide flows into the first.
+  for (const slide of Array.from(slider.children).slice(0, 2)) {
+    const copy = slide.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    slider.append(copy);
+  }
+  const stepSize = () =>
+    slider.children[1].getBoundingClientRect().left -
+    slider.children[0].getBoundingClientRect().left;
+  let paused = reduced.matches;
+  let timer;
+  let touching = false;
+  let hovering = false;
+  let visible = false;
+  function schedule() {
+    clearTimeout(timer);
+    toggleReviews.setAttribute(
+      "aria-label",
+      paused ? "Resume automatic reviews" : "Pause automatic reviews",
+    );
+    if (
+      !visible ||
+      paused ||
+      document.hidden ||
+      hovering ||
+      touching ||
+      slider.matches(":focus-visible")
+    )
+      return;
+    timer = setTimeout(() => moveReview(1), 6000);
+  }
+  toggleReviews.onclick = () => {
+    paused = !paused;
+    schedule();
+  };
+  reduced.addEventListener("change", () => {
+    paused = reduced.matches;
+    schedule();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(slider);
+  document.addEventListener("visibilitychange", schedule);
+  slider.addEventListener("pointerenter", (event) => {
+    hovering = event.pointerType === "mouse";
+    schedule();
+  });
+  slider.addEventListener("pointerleave", () => {
+    hovering = false;
+    schedule();
+  });
+  for (const name of ["focus", "blur", "pointerup", "pointercancel"]) {
+    slider.addEventListener(name, () => {
+      touching = false;
+      schedule();
+    });
+  }
+  function updateReviews() {
+    const step = stepSize();
+    const loop = step * count;
+    if (!drag && slider.scrollLeft >= loop - 1)
+      slider.scrollLeft = Math.max(0, slider.scrollLeft - loop);
+    progress.max = loop;
+    progress.value = step + slider.scrollLeft;
+    schedule();
+  }
+  let drag;
+  slider.addEventListener("pointerdown", (event) => {
+    touching = true;
+    schedule();
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = { x: event.clientX, left: slider.scrollLeft };
+    slider.setPointerCapture(event.pointerId);
+    slider.classList.add("dragging");
+  });
+  slider.addEventListener("pointermove", (event) => {
+    if (drag) slider.scrollLeft = drag.left + drag.x - event.clientX;
+  });
+  slider.addEventListener("lostpointercapture", () => {
+    if (!drag) return;
+    const distance = slider.scrollLeft - drag.left;
+    const start = drag.left;
+    drag = null;
+    slider.classList.remove("dragging");
+    moveReview(Math.abs(distance) > 35 ? Math.sign(distance) : 0, start);
+  });
+  function moveReview(direction, start = slider.scrollLeft) {
+    if (slider.children.length < 2) return;
+    const step = stepSize();
+    const target = Math.min(count, Math.round(start / step) + direction);
+    slider.scrollTo({
+      left: (target < 0 ? count - 1 : target) * step,
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
+  }
+  slider.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    moveReview(event.key === "ArrowRight" ? 1 : -1);
+  });
+  slider.addEventListener("scroll", updateReviews, { passive: true });
+  new ResizeObserver(updateReviews).observe(slider);
+  updateReviews();
+}
 const form = document.querySelector("form");
 const rows = JSON.parse(form?.dataset.hours || "[]");
 function clock() {
