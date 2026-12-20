@@ -1,0 +1,26 @@
+{
+  "name": "divyas-polyclinic",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test tests/test.ts",
+    "build": "tsc && node scripts/brand.js && node scripts/build.ts",
+    "start": "node scripts/server.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@types/node": "^26.6.12",
+    "lucide": "^1.94.0",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

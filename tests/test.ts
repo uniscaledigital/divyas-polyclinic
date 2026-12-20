@@ -1,0 +1,76 @@
+import { validate, india } from "../src/clinic.ts";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+const now = india(new Date("2026-12-20T05:00:00Z"));
+const good = {
+  name: "Test",
+  mobile: "9000000000",
+  date: "2026-12-20",
+  time: "11:00",
+  mode: "In-clinic",
+  service: "General Consultation",
+};
+assert.equal(validate(good, now), "");
+for (const change of [
+  { date: "2026-12-19" },
+  { time: "10:30" },
+  { time: "15:00" },
+  { mobile: "123" },
+  { mode: "Online" },
+  { email: "invalid" },
+  { date: "2026-02-31" },
+])
+  assert.ok(validate({ ...good, ...change } as Record<string, string>, now));
+for (const file of readdirSync("public").filter((f) => f.endsWith(".html"))) {
+  const html = readFileSync("public/" + file, "utf8");
+  for (const match of html.matchAll(/(?:href|src)="\/([^?#"]*)/g)) {
+    const p = match[1] || "index.html";
+    assert.ok(existsSync("public/" + p + (p.includes(".") ? "" : ".html")), p);
+  }
+  for (const token of [
+    "<title>",
+    "canonical",
+    "og:title",
+    "description",
+    "<h1",
+    "application/ld+json",
+  ])
+    assert.ok(html.includes(token));
+}
+
+assert.ok(!existsSync("public/tips.html"));
+for (const f of readdirSync("public").filter((f) => /\.(html|xml)$/.test(f))) {
+  assert.doesNotMatch(
+    readFileSync("public/" + f, "utf8"),
+    /Health Tips|\/tips/i,
+  );
+}
+import { createServer } from "node:http";
+import { test } from "node:test";
+import enquiry from "../api/enquiry.ts";
+test(
+  "preview accepts a future enquiry and rejects invalid data",
+  { skip: process.env.PUBLISHED === "true" },
+  async () => {
+    const server = createServer(enquiry);
+    await new Promise<void>((resolve) =>
+      server.listen(0, "127.0.0.1", resolve),
+    );
+    try {
+      const addr = server.address();
+      if (!addr || typeof addr === "string") throw Error();
+      const post = (mobile: string) =>
+        fetch("http://127.0.0.1:" + addr.port + "/api/enquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...good, date: "2099-01-01", mobile }),
+        });
+      assert.equal((await post("123")).status, 422);
+      const response = await post(good.mobile);
+      assert.equal(response.status, 200);
+      assert.match(await response.text(), /discarded/);
+    } finally {
+      server.close();
+    }
+  },
+);
