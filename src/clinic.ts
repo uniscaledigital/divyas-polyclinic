@@ -48,8 +48,8 @@ export const clinic = {
   phone: "",
   whatsapp: "",
   email: "",
-  portrait: "portrait.webp",
-  sample: true,
+  portrait: "dr-divya.png",
+  sample: false,
   exterior: "clinic.webp",
   bio: "Dr. Divya Dhatri is a general physician at Dr. Divya’s Polyclinic in Hanamkonda. Her consultations start with your questions, with time to discuss your concerns and understand the next steps.",
   education: {

@@ -8,6 +8,7 @@ const mime: Record<string, string> = {
   ".js": "text/javascript",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
+  ".png": "image/png",
   ".woff2": "font/woff2",
   ".xml": "application/xml",
   ".txt": "text/plain",

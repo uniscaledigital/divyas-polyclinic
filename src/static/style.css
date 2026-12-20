@@ -291,7 +291,7 @@ figure {
   aspect-ratio: 3 / 2;
 }
 .doctor .crop {
-  aspect-ratio: 1.55;
+  aspect-ratio: 1;
 }
 .crop img {
   display: block;
@@ -972,13 +972,11 @@ figcaption:empty {
   text-wrap: initial;
 }
 .review-intro mark {
-  background: linear-gradient(
-    transparent 58%,
-    #cf98e6 58% 94%,
-    transparent 94%
-  );
-  color: inherit;
-  padding: 0 0.06em;
+  background: var(--purple);
+  color: white;
+  padding: 0 0.1em;
+  border-radius: 0.09em;
+  white-space: nowrap;
 }
 .review-intro p {
   font-size: clamp(17px, 1.5vw, 20px);

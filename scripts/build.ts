@@ -80,7 +80,7 @@ copyFileSync(
 );
 const heading = (title: string) => `<h2>${title}</h2>`;
 const photo = (kind: "hero" | "clinic" | "doctor") =>
-  `<figure class="${kind}"><div class="crop"><img ${kind === "hero" ? 'fetchpriority="high"' : 'loading="lazy"'} width="1536" height="1024" src="/${kind === "doctor" ? c.portrait : c.exterior}" alt="${kind === "doctor" ? (c.sample ? "Illustrative doctor portrait" : c.doctor) : "Front entrance of " + c.name}"></div><figcaption>${kind === "hero" ? `<div class="identity">${icon("BadgeCheck")}<div>${c.doctor}<small>${c.degree} · ${c.role}</small></div></div>` : kind === "doctor" ? (c.sample ? "Illustrative portrait" : c.doctor) : ""}</figcaption></figure>`;
+  `<figure class="${kind}"><div class="crop"><img ${kind === "hero" ? 'fetchpriority="high"' : 'loading="lazy"'} width="${kind === "doctor" ? 1080 : 1536}" height="${kind === "doctor" ? 1080 : 1024}" src="/${kind === "doctor" ? c.portrait : c.exterior}" alt="${kind === "doctor" ? (c.sample ? "Illustrative doctor portrait" : c.doctor) : "Front entrance of " + c.name}"></div><figcaption>${kind === "hero" ? `<div class="identity">${icon("BadgeCheck")}<div>${c.doctor}<small>${c.degree} · ${c.role}</small></div></div>` : kind === "doctor" ? (c.sample ? "Illustrative portrait" : c.doctor) : ""}</figcaption></figure>`;
 const hero = `<section class="welcome"><div class="wrap split block lead"><div>
 
 <h1>Care that starts<br>with <em>listening.</em></h1>
