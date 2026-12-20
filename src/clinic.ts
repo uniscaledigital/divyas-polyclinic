@@ -1,4 +1,40 @@
 export const clinic = {
+  reviewSnapshot: {
+    rating: "5.0",
+    count: 87,
+    date: "December 2026",
+    topics: [
+      { label: "Clear explanations", count: 18 },
+      { label: "Patient listening", count: 15 },
+      { label: "Caring doctor", count: 15 },
+      { label: "Smooth consultation", count: 9 },
+      { label: "Reliable medical care", count: 8 },
+      { label: "Diagnostic approach", count: 6 },
+    ],
+    excerpts: [
+      {
+        author: "Sravani T.",
+        stars: 5,
+        topic: "Clear explanations",
+        quote:
+          "She explained everything clearly and patiently, and made sure I understood the treatment properly.",
+      },
+      {
+        author: "Hari P.",
+        stars: 5,
+        topic: "Consultation",
+        quote:
+          "Dr. Divya was very attentive, patient, and explained the condition and treatment clearly. She listened carefully to my concerns and made me feel comfortable throughout the consultation.",
+      },
+      {
+        author: "Guniganti G.",
+        stars: 5,
+        topic: "Clinic experience",
+        quote:
+          "The doctor was kind and explained everything clearly. The staff were friendly, and the clinic was clean and well organized.",
+      },
+    ],
+  },
   name: "Dr. Divya’s Polyclinic",
   doctor: "Dr. Divya Dhatri",
   degree: "MBBS, MD",

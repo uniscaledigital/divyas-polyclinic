@@ -12,27 +12,36 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const form = document.querySelector("form");
-const rows = [...document.querySelectorAll("[data-hours]")];
+const rows = JSON.parse(form?.dataset.hours || "[]");
 function clock() {
-  const now = new Date(Date.now() + 19800000);
-  const today = now.toISOString().slice(0, 10);
-  if (form) form.elements.date.min = today;
-  if (!rows.length) return;
-  rows.forEach((row, i) =>
-    row.classList.toggle("today", i === now.getUTCDay()),
-  );
-  const [open, close] = rows[now.getUTCDay()].dataset.hours
-    .split(",")
-    .map(Number);
-  get("status").textContent =
-    now.getUTCHours() >= open && now.getUTCHours() < close
-      ? "Open now · " + rows[now.getUTCDay()].cells[1].textContent
-      : "Closed now";
+  if (form)
+    form.elements.date.min = new Date(Date.now() + 19800000)
+      .toISOString()
+      .slice(0, 10);
 }
 clock();
 setInterval(clock, 30000);
 if (form) {
   const { service, mode, date, time } = form.elements;
+  for (const field of form.querySelectorAll("input,textarea,select")) {
+    if (field.required) field.before(" *");
+    const error = document.createElement("small");
+    error.className = "error";
+    error.id = field.name + "-error";
+    field.setAttribute("aria-describedby", error.id);
+    field.after(error);
+    const display = () => {
+      field.setAttribute("aria-invalid", String(!field.validity.valid));
+      error.textContent =
+        field.name === "mobile" && !field.validity.valid
+          ? "Enter 10 digits starting with 6, 7, 8 or 9."
+          : field.validationMessage;
+    };
+    field.addEventListener("invalid", display);
+    form.addEventListener("input", () => {
+      if (error.textContent) queueMicrotask(display);
+    });
+  }
   const choice = new URLSearchParams(location.search).get("service");
   if ([...service.options].some((o) => o.value === choice))
     service.value = choice;
@@ -42,10 +51,15 @@ if (form) {
   const result = get("result");
   function bounds() {
     clock();
-    if (!date.value) return;
+    if (!date.value) {
+      date.setCustomValidity("");
+      time.removeAttribute("min");
+      time.removeAttribute("max");
+      return;
+    }
     const row = rows[new Date(date.value + "T00:00:00Z").getUTCDay()];
     if (!row) return;
-    const [start, end] = row.dataset.hours.split(",").map(Number);
+    const [start, end] = row;
     const now = new Date(Date.now() + 19800000);
     let min = start * 60;
     if (date.value === date.min)
@@ -109,4 +123,57 @@ if (form) {
       submit.disabled = false;
     }
   };
+}
+const header = document.querySelector("header");
+function closeMenu() {
+  if (get("nav").classList.contains("open")) toggle.click();
+}
+document.addEventListener("click", (event) => {
+  if (!header.contains(event.target) || event.target.closest("a")) closeMenu();
+});
+document.addEventListener("focusin", (event) => {
+  if (!header.contains(event.target)) closeMenu();
+});
+matchMedia("(min-width:1051px)").addEventListener("change", closeMenu);
+const updateHeader = () => header.classList.toggle("raised", scrollY > 8);
+addEventListener("scroll", updateHeader, { passive: true });
+updateHeader();
+
+// Animate each group once. Content stays visible without JS or observer support.
+if (
+  "IntersectionObserver" in window &&
+  !matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const finish = (event) => {
+    if (event.animationName === "enter-side")
+      event.target.classList.remove("arriving");
+  };
+  document.addEventListener("animationend", finish);
+  document.addEventListener("animationcancel", finish);
+  const entrance = new IntersectionObserver(
+    (entries, observer) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (!target.matches(":focus-within")) target.classList.add("arriving");
+      }
+    },
+    { rootMargin: "0px 0px -48px 0px" },
+  );
+
+  const groups = document.querySelectorAll(
+    "main .split > div, main .block > h2, main .cards > article, main .summary .wrap > div, main .narrow > p, #channels > p",
+  );
+  groups.forEach((group, index) => {
+    // Leave the initial viewport and restored scroll position undisturbed.
+    if (group.getBoundingClientRect().top < window.innerHeight - 48) return;
+    const paired = group.parentElement.matches(
+      ".split, .cards, .summary .wrap",
+    );
+    const order = paired
+      ? Array.from(group.parentElement.children).indexOf(group)
+      : index;
+    group.dataset.enter = order % 2 ? "right" : "left";
+    entrance.observe(group);
+  });
 }
