@@ -670,6 +670,9 @@ nav a:not(.btn):active {
   .block {
     padding-block: 42px;
   }
+  .lead > .hero {
+    order: -1;
+  }
   .lead h1,
   h1 {
     font-size: clamp(35px, 10.6vw, 56px);
