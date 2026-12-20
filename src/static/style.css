@@ -943,6 +943,46 @@ header nav a:not(.btn) {
 figcaption:empty {
   display: none;
 }
+#reels {
+  text-align: center;
+}
+#reels .btn {
+  margin-inline: auto;
+}
+.reel-pair figure {
+  position: relative;
+}
+.reel-pair .play-reel {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: clamp(12px, 2vw, 22px);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.reel-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 32px);
+  max-width: 680px;
+  margin: clamp(22px, 3vw, 36px) auto;
+}
+.reel-pair video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: clamp(12px, 2vw, 22px);
+  background: var(--ink);
+  object-fit: contain;
+}
+.reel-pair figcaption {
+  font: 650 clamp(14px, 2vw, 18px)/1.4 Manrope, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
 #reviews {
   background: #f4f6f5;
   color: #202126;

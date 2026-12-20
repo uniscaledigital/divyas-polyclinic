@@ -1,4 +1,25 @@
 const get = (id) => document.getElementById(id);
+const reels = document.querySelectorAll(".reel-pair video");
+for (const reel of reels) {
+  // The original covers include a play symbol. Make the entire cover tappable.
+  const play = document.createElement("button");
+  play.type = "button";
+  play.className = "play-reel";
+  play.setAttribute("aria-label", "Play " + reel.getAttribute("aria-label"));
+  reel.controls = false;
+  reel.after(play);
+  play.onclick = () => {
+    play.remove();
+    reel.controls = true;
+    reel.focus({ preventScroll: true });
+    reel.play().catch(() => {
+      // Keep the native controls available for a manual retry.
+    });
+  };
+  reel.addEventListener("play", () => {
+    for (const other of reels) if (other !== reel) other.pause();
+  });
+}
 const toggle = get("toggle");
 toggle.onclick = () =>
   toggle.setAttribute(

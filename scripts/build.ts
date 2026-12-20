@@ -110,6 +110,21 @@ const table = (days: string[]) =>
 
 const clinic = (full = false) =>
   `<section class="wrap block split ${full ? "tour" : ""}">${photo("clinic")}<div>${heading(full ? "Look for the purple and green sign." : "A familiar place for your care.")}<p>Visiting for the first time? Look for the purple and green clinic sign shown here, and check directions before you leave.</p>${full ? `<div class="actions">${secondary(c.maps, "Get directions")}${book}</div>` : secondary("/clinic", "Explore the clinic")}</div></section>`;
+const reels = `<section id="reels" aria-labelledby="reels-title"><div class="wrap block">
+<h2 id="reels-title">Dr. Divya on Instagram</h2>
+<div class="reel-pair">${[
+  ["fruit", "Nipah and fruit safety", "DhKX3RyTOY5"],
+  ["fever", "How to check for a fever", "DhE6OzyzeAj"],
+]
+  .map(
+    ([name, title, id]) => `<figure>
+<video controls playsinline preload="none" poster="/reel-${name}.jpg" src="/reel-${name}.mp4" aria-label="${title}"></video>
+<figcaption><a href="https://www.instagram.com/reel/${id}/">${title}</a></figcaption>
+</figure>`,
+  )
+  .join("")}</div>
+${primary(c.instagram, "More on Instagram")}
+</div></section>`;
 const snapshot = c.reviewSnapshot;
 const maximum = Math.max(...snapshot.topics.map((topic) => topic.count));
 const reviews = `<section id="reviews" aria-labelledby="reviews-title"><div class="wrap block">
@@ -152,7 +167,13 @@ const intro = (label: string, title: string, desc: string, content: string) =>
 const pages: Record<string, string[]> = {
   "/": [
     "General Physician in Hanamkonda",
-    hero + services + band(profile()) + reviews + band(clinic()) + location,
+    hero +
+      services +
+      band(profile()) +
+      reels +
+      reviews +
+      band(clinic()) +
+      location,
   ],
   "/doctor": [
     "About " + c.doctor,

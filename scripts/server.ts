@@ -9,6 +9,8 @@ const mime: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
   ".woff2": "font/woff2",
   ".xml": "application/xml",
   ".txt": "text/plain",
@@ -38,6 +40,27 @@ createServer(async (req, res) => {
     return reply(404, "Not found");
   try {
     const body = readFileSync("public/" + file);
+    if (file.endsWith(".mp4")) {
+      res.setHeader("Accept-Ranges", "bytes");
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+      if (range) {
+        const start = Number(range[1]);
+        const end = Math.min(
+          Number(range[2] || body.length - 1),
+          body.length - 1,
+        );
+        if (start > end) {
+          res.setHeader("Content-Range", `bytes */${body.length}`);
+          return reply(416, "Invalid range");
+        }
+        res.writeHead(206, {
+          "Content-Type": "video/mp4",
+          "Content-Range": `bytes ${start}-${end}/${body.length}`,
+          "Content-Length": end - start + 1,
+        });
+        return res.end(body.subarray(start, end + 1));
+      }
+    }
     res.writeHead(200, {
       "Content-Type": mime[extname(file)],
       "Cache-Control": /webp|woff2/.test(file)
