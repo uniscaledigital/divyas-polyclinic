@@ -3,6 +3,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/services", "destination": "/#services", "permanent": true },
+    { "source": "/clinic", "destination": "/#clinic", "permanent": true },
+    { "source": "/contact", "destination": "/#location", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

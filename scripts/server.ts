@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 import enquiry from "../api/enquiry.ts";
+import config from "../vercel.json" with { type: "json" };
 const mime: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
@@ -32,6 +33,14 @@ createServer(async (req, res) => {
   if (path === "/api/enquiry") return enquiry(req, res);
   if (req.method !== "GET" && req.method !== "HEAD")
     return reply(405, "Method not allowed");
+  const route = path.replace(/(?:\.html|\/)$/, "");
+  const redirect = config.redirects.find(({ source }) => source === route);
+  if (redirect) {
+    res.writeHead(redirect.permanent ? 308 : 307, {
+      Location: redirect.destination,
+    });
+    return res.end();
+  }
   const file =
     path === "/"
       ? "index.html"

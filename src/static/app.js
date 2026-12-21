@@ -34,7 +34,7 @@ document.addEventListener("keydown", (e) => {
 });
 const slider = get("review-slider");
 if (slider) {
-  const progress = document.querySelector(".review-progress");
+  const dots = document.querySelectorAll(".review-controls [aria-current]");
   const toggleReviews = document.querySelector(".review-toggle");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const count = slider.children.length;
@@ -54,6 +54,7 @@ if (slider) {
   let visible = false;
   function schedule() {
     clearTimeout(timer);
+    toggleReviews.classList.toggle("paused", paused);
     toggleReviews.setAttribute(
       "aria-label",
       paused ? "Resume automatic reviews" : "Pause automatic reviews",
@@ -73,6 +74,9 @@ if (slider) {
     paused = !paused;
     schedule();
   };
+  dots.forEach((dot, index) => {
+    dot.onclick = () => moveReview(index, 0);
+  });
   reduced.addEventListener("change", () => {
     paused = reduced.matches;
     schedule();
@@ -101,8 +105,10 @@ if (slider) {
     const loop = step * count;
     if (!drag && slider.scrollLeft >= loop - 1)
       slider.scrollLeft = Math.max(0, slider.scrollLeft - loop);
-    progress.max = loop;
-    progress.value = step + slider.scrollLeft;
+    const active = Math.round(slider.scrollLeft / step) % count;
+    dots.forEach((dot, index) =>
+      dot.setAttribute("aria-current", String(index === active)),
+    );
     schedule();
   }
   let drag;
@@ -156,12 +162,19 @@ setInterval(clock, 30000);
 if (form) {
   const { service, mode, date, time } = form.elements;
   for (const field of form.querySelectorAll("input,textarea,select")) {
-    if (field.required) field.before(" *");
+    const control = field.parentElement;
+    if (field.required) {
+      const mark = document.createElement("span");
+      mark.className = "required";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = " *";
+      control.before(mark);
+    }
     const error = document.createElement("small");
     error.className = "error";
     error.id = field.name + "-error";
     field.setAttribute("aria-describedby", error.id);
-    field.after(error);
+    control.after(error);
     const display = () => {
       field.setAttribute("aria-invalid", String(!field.validity.valid));
       error.textContent =
@@ -209,24 +222,19 @@ if (form) {
     result.textContent = "";
     bounds();
   };
+  const preview = get("visit-preview");
+  preview.querySelector("button").onclick = () => preview.close();
   get("draft").onclick = () => {
-    bounds();
-    if (!date.reportValidity() || !time.reportValidity()) return;
-    const msg =
-      "Hello, I would like to enquire about " +
-      service.value +
-      " on " +
-      date.value +
-      " at " +
-      time.value +
-      " IST. Is this time available?";
-    if (form.dataset.wa)
-      window.open(
-        "https://wa.me/" + form.dataset.wa + "?text=" + encodeURIComponent(msg),
-        "_blank",
-        "noopener",
-      );
-    else result.textContent = "Preview only — " + msg;
+    const list = preview.querySelector("dl");
+    list.replaceChildren();
+    for (const field of form.querySelectorAll("input,select,textarea")) {
+      const term = document.createElement("dt");
+      const value = document.createElement("dd");
+      term.textContent = field.labels[0].firstChild.textContent;
+      value.textContent = field.value.trim() || "Not provided";
+      list.append(term, value);
+    }
+    preview.showModal();
   };
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -257,6 +265,21 @@ if (form) {
   };
 }
 const header = document.querySelector("header");
+const sectionLinks = [...header.querySelectorAll('nav a[href^="#"]')];
+const homeLink = header.querySelector('nav a[href="/"]');
+function updateSection() {
+  const active = sectionLinks.find((link) => link.hash === location.hash);
+  for (const link of sectionLinks) {
+    if (link === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  if (active) homeLink.removeAttribute("aria-current");
+  else homeLink.setAttribute("aria-current", "page");
+}
+if (sectionLinks.length) {
+  window.addEventListener("hashchange", updateSection);
+  updateSection();
+}
 function closeMenu() {
   if (get("nav").classList.contains("open")) toggle.click();
 }
@@ -267,7 +290,29 @@ document.addEventListener("focusin", (event) => {
   if (!header.contains(event.target)) closeMenu();
 });
 matchMedia("(min-width:1051px)").addEventListener("change", closeMenu);
-const updateHeader = () => header.classList.toggle("raised", scrollY > 8);
+const cardSections = document.querySelectorAll(
+  ".consultation-links, .review-content, .inner-page .wrap",
+);
+const contactIcons = document.querySelector(".contact-icons");
+function updateHeader() {
+  header.classList.toggle("raised", scrollY > 8);
+  if (!cardSections.length || !contactIcons) return;
+  const icons = contactIcons.getBoundingClientRect();
+  contactIcons.classList.toggle(
+    "over-cards",
+    Array.from(cardSections).some((section) => {
+      const cards = section.getBoundingClientRect();
+      return (
+        icons.left < cards.right &&
+        icons.top < cards.bottom &&
+        icons.bottom > cards.top
+      );
+    }),
+  );
+}
+const cardObserver = new ResizeObserver(updateHeader);
+cardSections.forEach((section) => cardObserver.observe(section));
+addEventListener("resize", updateHeader);
 addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
