@@ -20,13 +20,6 @@
   --speed: 175ms ease;
   scroll-padding-top: 5.625rem;
 }
-/* Match the former 80% desktop view. Viewport-relative lengths already
-   respond to available space, so only the rem scale needs to change. */
-@media (min-width: 1051px) {
-  :root {
-    font-size: 80%;
-  }
-}
 body {
   margin: 0;
   color: var(--ink);
@@ -735,31 +728,13 @@ nav a:not(.btn) {
   font-size: 0.95rem;
   font-weight: 600;
 }
-.welcome,
-#location {
+.welcome {
   background: white;
 }
-.summary,
-.purple-band {
+.summary {
   background: var(--purple);
   color: white;
   border: 0;
-}
-.purple-band .kicker,
-.purple-band figcaption,
-.purple-band p {
-  color: #f6eafa;
-}
-
-.purple-band :focus-visible {
-  outline-color: white;
-}
-
-.purple-band .outline {
-  border-color: white;
-}
-.purple-band .outline:hover {
-  background: #f7e8f9;
 }
 .crop {
   border-radius: 1.5rem;
@@ -1040,22 +1015,22 @@ figcaption:empty {
 }
 .site-header .wrap {
   display: flex;
-  max-width: 105rem;
+  max-width: none;
   width: 92%;
-  height: clamp(4.25rem, 5.375vw, 6.125rem);
+  height: clamp(4.25rem, 5.375vw, 5.125rem);
   gap: min(2vw, 2.25rem);
 }
 .site-header .brand img {
-  width: clamp(9.0625rem, 14.1vw, 16.125rem);
+  width: clamp(9.0625rem, 14.1vw, 12rem);
 }
 .site-header nav {
   margin-inline: auto;
-  gap: min(2.6vw, 3rem);
+  gap: min(2vw, 2rem);
 }
 .site-header nav a:not(.btn),
 .call-now,
 .site-header .wrap > .btn {
-  font-size: clamp(0.875rem, 1.15vw, 1.3125rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.025rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   white-space: nowrap;
@@ -1088,10 +1063,10 @@ figcaption:empty {
 .welcome-actions .btn:not(.outline):hover {
   background: #481049;
 }
-.homepage {
+/* Keep the artwork edge to edge. Each section supplies its own content gutters. */
+.home-stage {
   container-type: inline-size;
-  max-width: 114.125rem;
-  margin-inline: auto;
+  width: 100%;
 }
 .welcome {
   position: relative;
@@ -1940,7 +1915,7 @@ body:has(.site-header:not(.raised)) .contact-icons,
   bottom: -1px;
   left: 0;
   width: 100%;
-  height: 5.4cqw;
+  height: min(5.4cqw,4.86rem);
   z-index: -1;
 }
 .review-content {
@@ -2357,7 +2332,7 @@ main {
   background: transparent;
 }
 .inner-page .wrap {
-  width: min(88%, 92rem);
+  width: min(86.7%, 78rem);
   margin-inline: auto;
 }
 .inner-page .intro {
@@ -2488,7 +2463,7 @@ body:has(.booking) .site-header {
 }
 .inner-page .booking-banner .wrap,
 .inner-page .booking {
-  width: min(87%,1340px);
+  width: min(86.7%,78rem);
 }
 .booking-banner .consult-label {
   color: var(--accent);
@@ -2501,7 +2476,7 @@ body:has(.booking) .site-header {
   background: linear-gradient(90deg,currentColor,transparent);
 }
 .booking-banner h1 {
-  font-size: clamp(42px,3.9vw,62px);
+  font-size: clamp(38px,3.9vw,3.75rem);
   margin: .14em 0 .08em;
 }
 .booking-banner h1 em {
@@ -2511,7 +2486,7 @@ body:has(.booking) .site-header {
 .booking-banner p {
   margin: 0;
   max-width: 61%;
-  font-size: clamp(16px,1.17vw,19px);
+  font-size: max(14px,1.125rem);
   color: #322944;
   line-height: 1.45;
 }
@@ -2564,7 +2539,7 @@ body:has(.booking) .site-header {
 }
 .booking label {
   min-width: 0;
-  font-size: clamp(14px,1.04vw,16px);
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.4;
 }
@@ -2643,7 +2618,7 @@ body:has(.booking) :is(.booking-end,.site-header) .btn:not(.outline):not(:hover)
   left:clamp(25px,2.125vw,33px);
   border-left:2px dashed #d69bea;
 }
-.booking li b {font-size:clamp(17px,1.35vw,21px);line-height:1.25}
+.booking li b {font-size:clamp(16px,1.35vw,18px);line-height:1.25}
 #visit-preview {
   width:min(92%,460px);
   border:1px solid #e6cef6;
@@ -2723,14 +2698,14 @@ body:has(.booking) :is(.booking-end,.site-header) .btn:not(.outline):not(:hover)
 /* Shared clinic footer */
 footer {
   --divider: 1px solid rgb(255 255 255 / 65%);
-  background: #68026a;
+  background: var(--clinic-purple);
   color: white;
-  padding: min(5vw,84px) 0;
-  font-size: clamp(14px,1.4vw,21px);
+  padding: 3.625rem 0 1.375rem;
+  font-size: max(12px, .875rem);
   line-height: 1.35;
 }
 .footer-grid, footer .legal {
-  width: min(93%, 1560px);
+  width: min(86.7%, 78rem);
   margin-inline: auto;
   display: grid;
   grid-template-columns: 33% 17% 22% 28%;
@@ -2742,7 +2717,7 @@ footer {
   min-width: 0;
 }
 .footer-grid > div + div {
-  padding-inline: min(2.4vw,40px) 1vw;
+  padding-inline: 1.6rem .5rem;
   border-left: var(--divider);
 }
 footer a {
@@ -2756,7 +2731,7 @@ footer a {
   width: 100%;
   height: auto;
 }
-.footer-brand .brand {width: 90%}
+.footer-brand .brand {width: min(80%, 16rem)}
 .footer-brand p {
   margin: .5em 7% 0 1%;
   color: white;
@@ -2764,7 +2739,7 @@ footer a {
   font-weight: 550;
 }
 footer svg {width: 1.45em;height: 1.45em}
-.footer-grid .footer-actions {gap:1.2em;padding-inline:2vw .5vw}
+.footer-grid .footer-actions {gap:1.2em;padding-inline:1.6rem .5rem}
 .footer-grid .footer-contact {padding-right:0;gap:.7em}
 .footer-contact a {font-weight:600}
 .footer-contact .footer-address {
@@ -2777,8 +2752,8 @@ footer svg {width: 1.45em;height: 1.45em}
 footer .legal {
   display: flex;
   align-items:center;
-  margin-top: min(4.3vw,72px);
-  padding-top: min(2.2vw,38px);
+  margin-top: 2.5rem;
+  padding-top: 1.375rem;
   border-top: var(--divider);
   font-weight: 550;
 }
@@ -2790,26 +2765,27 @@ footer .legal a {
 }
 footer .legal a:after {left:1.6em}
 @media (max-width: 1000px) {
-  footer {padding: 24px 0 32px;font-size:clamp(14px,3.75vw,19px)}
+  footer {padding: 20px 0;font-size:14px}
   .footer-grid,footer .legal {width:min(85%,620px)}
   .footer-grid {
     grid-template-columns:46% 54%;
-    row-gap:1.6em;
+    row-gap:1.1em;
   }
   .footer-brand,.footer-contact {grid-column:1/-1}
-  .footer-brand .brand {width:70%;margin-left:2%}
+  .footer-brand .brand {width:min(60%,170px)}
   .footer-brand p {margin:.15em 0 0;font-size:1.03em;max-width:32ch}
   .footer-grid > div + div {padding:0;border:0}
   .footer-grid .footer-actions {border-left:var(--divider);padding-left:6vw;gap:.85em}
   .footer-grid > div {gap:.36em}
   footer a {min-height:1.75em}
   .footer-actions a {gap:.6em}
-  .footer-contact .footer-address {margin-top:.8em;font-size:.95em}
+  .footer-contact .footer-address {margin-top:.4em;font-size:.95em}
   footer .legal {
-    margin-top:2em;
+    margin-top:1.15em;
     padding-top:1em;
     flex-direction:column;
-    gap:.45em;
+    gap:0;
+    font-size:13px;
     text-align:center;
   }
   footer .legal a {border:0;padding:0;margin:0}
@@ -2819,6 +2795,317 @@ footer .legal a:after {left:1.6em}
   .footer-grid .footer-actions {padding-left:4vw}
   .footer-actions a {font-size:.94em;gap:.45em}
   .footer-grid {grid-template-columns:44% 56%}
-  footer a {min-height:36px}
+  footer a {min-height:32px}
   .footer-grid > div {gap:3px}
+}
+:root { --clinic-purple: #68026a; }
+.meet-doctor {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 48cqw 41.7cqw;
+  align-items: center;
+  padding: 4.7cqw 0 4.7cqw 6.5cqw;
+  background: var(--clinic-purple);
+  color: white;
+  border: 0;
+}
+.meet-doctor::before,.meet-doctor::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 44cqw;
+  height: 22cqw;
+  left: -4cqw;
+  bottom: 1.5cqw;
+  border-radius: 50%;
+  border-bottom: .18cqw solid #e965ec;
+  transform: rotate(12deg);
+  mask-image: linear-gradient(90deg, transparent, black 22%,transparent 80%);
+}
+.meet-doctor::after {display:none}
+.meet-portrait {width:100%;height:auto;display:block}
+.meet-portrait image {transform-origin:center;transition:transform 400ms ease}
+.meet-welcome {
+  display:flex;
+  align-items:center;
+  gap:1.4em;
+  text-transform: uppercase;
+  font-size: max(11px,1.13cqw);
+  font-weight:800;
+  letter-spacing:.2em;
+}
+.meet-welcome:after {
+  content:"";
+  width:5.9cqw;
+  height:max(3px,.3cqw);
+  background:#bed714;
+  border-radius:8px;
+}
+.meet-doctor h2 {
+  font-size:min(4.88cqw,3.375rem);
+  line-height:1.03;
+  font-weight:510;
+  letter-spacing:-.042em;
+  margin:2.55cqw 0 2cqw;
+}
+.meet-doctor em {
+  font:italic 650 1.05em/1 Fraunces,Georgia,serif;
+  color:#f295ee;
+}
+.meet-doctor p {
+  color:white;
+  font-size:max(14px,1rem);
+  line-height:1.48;
+  max-width:43cqw;
+  margin:0 0 2.5cqw;
+}
+:is(.meet-doctor,.visit-section) .btn {
+  font-size:max(14px,1rem);
+  font-weight:800;
+  color:var(--clinic-purple);
+  padding:.62em 1.65em;
+  min-height:44px;
+  gap:.7em;
+  border:0;
+}
+:is(.meet-doctor,.visit-section) .btn svg {width:1.2em;height:1.2em}
+:is(.meet-doctor,.visit-section) .btn:is(:hover,:focus-visible,:active) {
+  color:var(--clinic-purple);
+  background:#ffedfc;
+  outline-color:white;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .meet-portrait:hover image {transform:scale(1.03)}
+  :is(.meet-doctor,.visit-section) .btn:hover svg {transform:translateX(3px)}
+}
+@media(max-width:760px){
+  .meet-doctor {
+    display:block;
+    padding:7.5cqw 0 5cqw;
+  }
+  .meet-copy {width:80%;margin:auto}
+  .meet-welcome {
+    flex-direction:column;
+    gap:1.2em;
+    font-size:2.55cqw;
+    letter-spacing:.19em;
+    text-align:center;
+  }
+  .meet-welcome:after {width:14.5cqw;height:.66cqw}
+  .meet-doctor h2 {font-size:min(7.5cqw,2.45rem);margin:3.3cqw 0 2.7cqw}
+  .meet-doctor p {max-width:none;font-size:clamp(14px,3.3cqw,16px);margin-bottom:4cqw}
+  .meet-portrait {width:min(66%,320px);margin:1rem auto 0}
+  .meet-doctor::before {width:66cqw;height:45cqw;bottom:4cqw;border-width:.35cqw}
+  .meet-doctor::after {display:block;left:74%;top:-15cqw;transform:rotate(38deg);border-width:.35cqw}
+}
+
+/* Shared layout for the clinic photo and directions. */
+.visit-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 40.5cqw 43cqw;
+  gap: 4.8cqw;
+  padding: 6cqw 0 6cqw 8cqw;
+  background: var(--clinic-purple);
+  color: white;
+  border: none;
+}
+.visit-section::before, .visit-section::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  width: 35cqw;
+  height: 18cqw;
+  border-radius: 50%;
+  border-bottom: max(1px,.16cqw) solid #ef69e6;
+  transform: rotate(17deg);
+  bottom: 3cqw;
+  left: -7cqw;
+  mask-image: linear-gradient(90deg,transparent,black 30%,transparent 95%);
+}
+.visit-section::after {
+  top: -10cqw;
+  left: 77cqw;
+  transform: rotate(27deg);
+}
+.clinic-frame {position:relative}
+.clinic-frame::before, .clinic-frame::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+}
+.clinic-frame::before {
+  inset:11% -12% 13% -20%;
+  background:linear-gradient(100deg,#edb2eb55,#d887d121 46%,#edb2eb59);
+  border-radius:23% 64% 21% 44% / 57% 60% 37% 53%;
+  transform:rotate(29deg);
+}
+.clinic-frame::after {
+  top:-4%;
+  right:-2%;
+  background:#a5dd13;
+  width:13%;
+  aspect-ratio:1.2;
+  border-radius:12% 54% 12% 10%;
+}
+.clinic-frame .crop {
+  border:max(3px,.36cqw) solid white;
+  aspect-ratio:3/2;
+  border-radius:2.3cqw;
+  background:white;
+  box-shadow:0 1cqw 2cqw #32033236;
+}
+.clinic-frame .crop img {object-fit:cover}
+.visit-copy h2 {
+  font-size:min(4.5cqw,3.375rem);
+  line-height:1.1;
+  letter-spacing:-.032em;
+  font-weight:440;
+}
+#clinic-heading::after,.visit-label::after {
+  content:"";
+  display:block;
+  height:max(3px,.4cqw);
+  width:8cqw;
+  background:#b1df12;
+  border-radius:4px;
+  margin-top:2.2cqw;
+}
+.visit-copy p {
+  color:white;
+  font-size:max(14px,1rem);
+  line-height:1.47;
+  margin:2cqw 0 2.3cqw;
+}
+.visit-copy .btn {font-size:max(14px,1rem);padding:.75em 1.4em}
+#location {
+  grid-template-columns:39cqw 42.2cqw;
+  gap:4.4cqw;
+  padding:6cqw 0 6cqw 7.5cqw;
+  background:white;
+  color:var(--clinic-purple);
+}
+#location::before,#location::after {display:none}
+#location .visit-copy p {color:#532659}
+#location .visit-copy .btn {background:var(--clinic-purple);color:white}
+#location .visit-copy .btn:is(:hover,:active) {background:#4c064e}
+#location :focus-visible {outline-color:var(--clinic-purple)}
+.visit-label {
+  display:flex;
+  gap:1em;
+  align-items:center;
+  font-size:max(13px,1rem);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.visit-label::after {margin:0 0 0 .3em;width:5.2cqw}
+.visit-label svg {
+  width:2.25em;
+  height:2.25em;
+  padding:.52em;
+  background:#f7eafa;
+  border-radius:.6em;
+}
+#location-heading {font-size:min(4.92cqw,3.375rem);font-weight:510;margin-top:1.7cqw}
+#location-heading span {color:#922496}
+.visit-copy .actions {margin:3cqw 0 0;gap:2.5cqw}
+.visit-copy .actions .btn {padding-inline:2.1em}
+.visit-pin {
+  color:var(--clinic-purple);
+  border:1.5px solid;
+  width:max(44px,3.25rem);
+  aspect-ratio:1;
+  justify-content:center;
+  border-radius:32%;
+  transition:background var(--speed);
+}
+.visit-pin svg {width:48%;height:48%}
+.visit-pin:is(:hover,:active) {background:#f7eafa}
+.visit-pin:after {display:none}
+.visit-section :focus-visible {outline-color:white}
+.visit-map {
+  border-radius:2.2cqw;
+  color:#41084d;
+  background:white;
+  padding:1.1cqw;
+  border:1px solid #ecdded;
+  box-shadow:0 .65cqw 2cqw #33013510;
+}
+.visit-map iframe {
+  height:max(175px,15.8cqw);
+  border-radius:1.2cqw;
+  background:#faf6fb;
+}
+.visit-map > div {padding:1.7cqw 2cqw 1cqw}
+.visit-map h3 {font-weight:660;font-size:max(22px,2.18cqw);letter-spacing:-.025em}
+.visit-map p {
+  display:flex;
+  align-items:center;
+  gap:.6em;
+  margin:.55em 0 .78em;
+  color:inherit;
+  font-weight:650;
+  font-size:max(14px,1rem);
+}
+.visit-map p svg {width:1.2em;height:1.2em}
+.visit-map .btn {background:#f8e7f9}
+.visit-map .btn:is(:hover,:focus-visible,:active) {background:#f0d4f4;outline-color:var(--clinic-purple)}
+@media(max-width:760px){
+  .visit-section,#location {
+    grid-template-columns:minmax(0,1fr);
+    gap:4.8cqw;
+    padding:min(11cqw,3.5rem) 12.5cqw;
+  }
+  .clinic-frame .crop {border-radius:6cqw;border-width:.8cqw}
+  .clinic-frame::before {inset:4% -8% 7% -16%}
+  .visit-copy h2,#location-heading {font-size:min(8.1cqw,2.45rem)}
+  #clinic-heading::after {width:15cqw;margin-top:3.5cqw;height:.85cqw}
+  .visit-copy p {font-size:clamp(14px,3.45cqw,16px);margin:3.4cqw 0 4.4cqw}
+  .visit-copy .btn {font-size:clamp(14px,3.6cqw,19px);padding:.66em 1.35em}
+  #location {padding:min(8cqw,3.5rem) 10.6cqw}
+  .visit-label {font-size:clamp(12px,3cqw,18px)}
+  .visit-label::after {width:9.5cqw}
+  #location-heading {margin-top:2.8cqw}
+  .visit-copy .actions {gap:4.5cqw}
+  .visit-copy .actions .btn {padding-inline:1.8em}
+  .visit-pin {width:max(44px,9.6cqw)}
+  .visit-map {padding:2.3cqw;border-radius:4cqw}
+  .visit-map iframe {height:max(160px,29cqw);border-radius:2cqw}
+  .visit-map > div {padding:4cqw 2.3cqw 1.6cqw}
+  .visit-map h3 {font-size:clamp(19px,4.9cqw,32px)}
+  .visit-map p {font-size:clamp(14px,3.3cqw,20px)}
+  .visit-section::before {width:65cqw;height:45cqw}
+  .visit-section::after {width:56cqw;height:23cqw;left:70cqw}
+}
+
+.home-band {background:var(--clinic-purple)}
+@media(min-width:1051px) {
+  .meet-doctor {grid-template-columns:46cqw 36cqw;gap:4.7cqw;padding-block:5cqw}
+  .meet-doctor h2 {margin:1.8cqw 0 1.4cqw}
+  .meet-doctor p,.visit-copy p {max-width:54ch;margin-bottom:1.7rem}
+  .visit-copy .actions {margin-top:1.8rem;gap:1.4rem}
+  .visit-map > div {padding:1.2rem 1rem .6rem}
+  .visit-map .btn,.visit-copy .btn,.meet-doctor .btn {min-height:3.125rem;padding:.65em 1.4em}
+  .booking-banner {min-height:0;padding:2.5rem 0 3rem}
+  .booking-banner:after {width:min(42%,40rem);right:max(0px,calc(50% - 48rem))}
+  .booking form,.booking .panel {padding:1.6rem}
+  .booking {gap:1.75rem}
+  .booking .step-icon {width:44px}
+  .booking li + li:before {left:22px;bottom:calc(50% + 22px)}
+  .inner-page .booking :is(.form-title h2,.panel h2) {font-size:2rem}
+  .booking .panel {margin-top:1.5rem}
+  .booking .field-control :is(input,textarea,select) {font-size:14px}
+}
+@media(max-width:760px) {
+  .clinic-frame {width:min(100%,400px);margin-inline:auto}
+  .visit-map {width:min(100%,440px);margin-inline:auto}
+  .visit-copy,.meet-copy {max-width:440px;margin-inline:auto}
+  .visit-copy .btn {font-size:14px}
+  .meet-welcome {font-size:clamp(10px,2.55cqw,13px)}
 }

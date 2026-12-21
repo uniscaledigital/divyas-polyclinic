@@ -25,7 +25,8 @@ for (const file of readdirSync("public").filter((f) => f.endsWith(".html"))) {
   const html = readFileSync("public/" + file, "utf8");
   const header = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)?.[1];
   assert.ok(header, file + " must use the shared header");
-  for (const section of ["services", "clinic", "reviews", "location"]) {
+  assert.ok(!header.includes("#clinic"), file + " must omit The Clinic in the header");
+  for (const section of ["services", "reviews", "location"]) {
     const prefix = file === "index.html" ? "" : "/";
     assert.ok(header.includes(`href="${prefix}#${section}"`), file + " " + section);
   }
@@ -55,7 +56,8 @@ for (const [page, section] of Object.entries({
 })) {
   assert.ok(!existsSync("public/" + page + ".html"));
   assert.ok(homepage.includes(`id="${section}"`));
-  assert.ok(homepage.includes(`href="#${section}"`));
+  const prefix = section === "clinic" ? "/" : "";
+  assert.ok(homepage.includes(`href="${prefix}#${section}"`));
 }
 for (const f of readdirSync("public").filter((f) => /\.(html|xml)$/.test(f))) {
   assert.doesNotMatch(

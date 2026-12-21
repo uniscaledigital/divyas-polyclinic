@@ -60,6 +60,7 @@ const nav: Record<string, string> = {
 };
 const menu = (path: string) =>
   Object.entries(nav)
+    .filter(([url]) => path === "" || url !== "/#clinic")
     .map(
       ([url, label]) =>
         `<a href="${path === "/" && url.startsWith("/#") ? url.slice(1) : url}" ${path === url ? 'aria-current="page"' : ""}>${label}</a>`,
@@ -155,7 +156,28 @@ const services = `<section id="services" class="consultations" aria-labelledby="
   <path fill="#eadcf6" d="M0 35C160 1 380 94 660 94S940 28 1100 55V110H0Z"/>
 </svg>
 </section>`;
-const profile = `<section class="wrap block split">${photo("doctor")}<div>${heading("Good care begins with a conversation.")}<p>${c.doctor} provides general physician consultations at ${c.name} in Hanamkonda. Bring your questions and concerns so you can discuss what happens next.</p>${secondary("/doctor", "Meet Dr. Divya")}</div></section>`;
+const profile = `<section class="meet-doctor" aria-labelledby="meet-title">
+  <div class="meet-copy">
+    <div class="meet-welcome">Welcome to ${c.name}</div>
+    <h2 id="meet-title">Good care begins<br>with a <em>conversation.</em></h2>
+    <p>${c.doctor} provides general physician consultations at ${c.name} in Hanamkonda. Bring your questions and concerns so you can discuss what happens next.</p>
+    ${secondary("/doctor", "Meet Dr. Divya")}
+  </div>
+  <svg class="meet-portrait" viewBox="0 0 740 720" role="img" aria-label="${c.doctor}">
+    <defs>
+      <linearGradient id="meet-blush" x2=".8" y2="1"><stop stop-color="#f7e8fb"/><stop offset="1" stop-color="#ce90cd"/></linearGradient>
+      <path id="meet-frame" d="M277 60C433 -22 603 72 674 226C759 411 727 635 544 689C372 741 169 712 88 497C30 344 24 135 98 71C146 29 201 42 277 60Z"/>
+      <clipPath id="meet-crop"><use href="#meet-frame"/></clipPath>
+    </defs>
+    <path d="M346 114C755 -126 788 56 685 428" stroke="#ed80f1" stroke-width="3" fill="none"/>
+    <path d="M100 302C-141 583 99 814 340 662L515 418Z" fill="url(#meet-blush)"/>
+    <g clip-path="url(#meet-crop)">
+      <image href="/${c.portrait}" x="34" y="30" width="690" height="690"/>
+      <path d="M182 39Q278 50 408 107L470 4H182Z" fill="#f3dcf5" opacity=".46"/>
+    </g>
+    <use href="#meet-frame" fill="none" stroke="white" stroke-width="5"/>
+  </svg>
+</section>`;
 const doctorPage = `<section class="wrap block split doctor-profile">
   ${photo("doctor")}
   <div>
@@ -171,7 +193,14 @@ const doctorPage = `<section class="wrap block split doctor-profile">
 const table = (days: string[]) =>
   `<table aria-label="Clinic hours"><tbody>${days.map((day) => `<tr><th scope="row">${day}</th><td>Confirm with clinic</td></tr>`).join("")}</tbody></table>`;
 
-const clinic = `<section id="clinic" class="wrap block split">${photo("clinic")}<div>${heading("A familiar place for your care.")}<p>Visiting for the first time? Look for the purple and green clinic sign shown here, and check directions before you leave.</p>${secondary("#location", "Contact & directions")}</div></section>`;
+const clinic = `<section id="clinic" class="visit-section" aria-labelledby="clinic-heading">
+  <div class="clinic-frame">${photo("clinic")}</div>
+  <div class="visit-copy">
+    <h2 id="clinic-heading">A familiar place<br>for your care.</h2>
+    <p>Visit ${c.name} for general physician consultations and a welcoming, patient-friendly experience in Hanamkonda.</p>
+    ${secondary("#location", "Contact for Directions")}
+  </div>
+</section>`;
 const reels = `<section id="reels" aria-labelledby="reels-title"><div class="wrap block">
 <h2 id="reels-title">Dr. Divya on Instagram</h2>
 <div class="reel-pair">${[
@@ -202,12 +231,12 @@ const google = `<svg class="google-g" aria-hidden="true" viewBox="0 0 24 24">
 <path fill="#34a853" d="M12 24c3.24 0 5.96-1.08 7.95-2.85l-3.88-3a7.2 7.2 0 0 1-10.85-3.9H1.23v3.1A12 12 0 0 0 12 24Z"/>
 <path fill="#fbbc05" d="M5.22 14.25a7.3 7.3 0 0 1 0-4.5v-3.1H1.23a12.2 12.2 0 0 0 0 10.7Z"/>
 <path fill="#ea4335" d="M12 4.7c1.78 0 3.37.62 4.6 1.8L20 3.1A11.6 11.6 0 0 0 12 0 12 12 0 0 0 1.23 6.65l3.99 3.1A7.2 7.2 0 0 1 12 4.7Z"/></svg>`;
-const reviews = `<section id="reviews" aria-labelledby="reviews-title"><div class="review-content">
+const reviews = `<section id="reviews" aria-labelledby="reviews-title">
 <svg class="review-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none">
 <path fill="#ecd7fa" d="M0 8C140 12 275 146 585 99S985 0 1200 17V100H0Z"/>
 <path fill="#dcb0f3" opacity=".55" d="M0 54Q200 130 600 100C990 130 1010 30 1200 42V100H0Z"/>
 </svg>
-<div class="review-intro">
+<div class="home-stage"><div class="review-content"><div class="review-intro">
 <div><span class="review-label">${icon("Star")}Patient Reviews</span>
 <h2 id="reviews-title">Rated <mark>${snapshot.rating}</mark> from<br>${snapshot.count} <span>Google reviews.</span></h2>
 <p>Patients most often mention clear explanations, careful listening and a caring doctor.</p>
@@ -226,15 +255,30 @@ const reviews = `<section id="reviews" aria-labelledby="reviews-title"><div clas
   .join("")}</div>
 <div class="review-controls">${snapshot.excerpts.map(({ author }, i) => `<button type="button" aria-controls="review-slider" aria-label="Show review by ${author}" aria-current="${i === 0}"></button>`).join("")}
 <button class="review-toggle" type="button" aria-label="Pause automatic reviews">${icon("Pause")}${icon("Play")}</button></div>
-</div></section>`;
-const band = (content: string) => `<div class="purple-band">${content}</div>`;
+</div></div></section>`;
 const instagramIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg>`;
 const whatsappIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M3.7 16.8A9.5 9.5 0 1 1 7.3 20.3L2.3 21.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
     <path fill="currentColor" d="M8.4 6.9c.4 0 .6.1.8.6l1 2.3c.1.3.1.5-.1.8l-.8 1c-.2.2-.1.4 0 .6.9 1.5 2 2.4 3.6 3.1.3.1.5.1.7-.2l1-1.3c.2-.3.4-.3.7-.2l2.3 1.1c.4.2.4.3.4.6 0 1.5-1.4 2.6-3 2.5-3.9-.4-8.9-5.2-8.9-8.4 0-1.3 1-2.6 1.8-2.6Z"/>
   </svg>`;
-const instagramButton = `<a class="instagram" href="${c.instagram}" aria-label="Visit ${c.doctor} on Instagram" title="Instagram">${instagramIcon}</a>`;
-const location = `<section class="soft" id="location"><div class="wrap block split"><div>${heading("Let’s find a time for you.")}<p>Request an appointment with ${c.doctor} or get directions to the clinic in Hanamkonda.</p><div class="actions">${book}${instagramButton}</div></div><div class="map"><iframe title="Google Maps — ${c.name}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(c.query)}&amp;output=embed" allowfullscreen></iframe><div>${heading(c.name)}<p>Hanamkonda, Telangana</p>${secondary(c.maps, "Open directions")}</div></div></div></section>`;
+const location = `<section id="location" class="visit-section" aria-labelledby="location-heading">
+  <div class="visit-copy">
+    <div class="visit-label">${icon("MapPin")} Visit our clinic</div>
+    <h2 id="location-heading">Let’s find a time<br><span>for you.</span></h2>
+    <p>Book an appointment at <strong>${c.name}</strong> or get directions to reach us in Hanamkonda.</p>
+    <div class="actions">${secondary("/book","Book a Visit")}
+      <a class="visit-pin" aria-label="Get directions in Google Maps" href="${c.maps}">${icon("MapPin")}</a>
+    </div>
+  </div>
+  <div class="visit-map">
+    <iframe title="Google Maps — ${c.name}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(c.query)}&amp;output=embed" allowfullscreen></iframe>
+    <div>
+      <h3>${c.name}</h3>
+      <p>${icon("MapPin")} Hanamkonda, Telangana</p>
+      ${secondary(c.maps,"Open in Maps")}
+    </div>
+  </div>
+</section>`;
 
 const form = `<div class="booking-banner"><div class="wrap">
 <div class="consult-label">Book an appointment</div>
@@ -270,13 +314,11 @@ const intro = (label: string, title: string, desc: string, content: string) =>
 const pages: Record<string, string[]> = {
   "/": [
     "General Physician in Hanamkonda",
-    hero +
-      services +
-      band(profile) +
-      reels +
-      reviews +
-      band(clinic) +
-      location,
+    `<div class="home-stage">${hero}${services}</div>
+    <div class="home-band"><div class="home-stage">${profile}</div></div>
+    ${reels}
+    ${reviews}
+    <div class="home-stage">${clinic}${location}</div>`,
   ],
   "/doctor": [
     "About " + c.doctor,
