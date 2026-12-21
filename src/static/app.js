@@ -291,7 +291,7 @@ document.addEventListener("focusin", (event) => {
 });
 matchMedia("(min-width:1051px)").addEventListener("change", closeMenu);
 const cardSections = document.querySelectorAll(
-  ".consultation-links, .review-content, .inner-page .wrap",
+  ".consultation-links, .review-content, .inner-page .wrap, footer",
 );
 const contactIcons = document.querySelector(".contact-icons");
 function updateHeader() {

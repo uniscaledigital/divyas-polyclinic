@@ -72,7 +72,6 @@ const brand = link(
   "brand",
 );
 const wa = c.whatsapp ? "https://wa.me/" + c.whatsapp : "/#location";
-const ig = link(c.instagram, "Instagram", "ExternalLink");
 const call = c.phone ? "tel:" + c.phone : "/#location";
 copyFileSync(
   "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
@@ -229,7 +228,12 @@ const reviews = `<section id="reviews" aria-labelledby="reviews-title"><div clas
 <button class="review-toggle" type="button" aria-label="Pause automatic reviews">${icon("Pause")}${icon("Play")}</button></div>
 </div></section>`;
 const band = (content: string) => `<div class="purple-band">${content}</div>`;
-const instagramButton = `<a class="instagram" href="${c.instagram}" aria-label="Visit ${c.doctor} on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg></a>`;
+const instagramIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg>`;
+const whatsappIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3.7 16.8A9.5 9.5 0 1 1 7.3 20.3L2.3 21.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path fill="currentColor" d="M8.4 6.9c.4 0 .6.1.8.6l1 2.3c.1.3.1.5-.1.8l-.8 1c-.2.2-.1.4 0 .6.9 1.5 2 2.4 3.6 3.1.3.1.5.1.7-.2l1-1.3c.2-.3.4-.3.7-.2l2.3 1.1c.4.2.4.3.4.6 0 1.5-1.4 2.6-3 2.5-3.9-.4-8.9-5.2-8.9-8.4 0-1.3 1-2.6 1.8-2.6Z"/>
+  </svg>`;
+const instagramButton = `<a class="instagram" href="${c.instagram}" aria-label="Visit ${c.doctor} on Instagram" title="Instagram">${instagramIcon}</a>`;
 const location = `<section class="soft" id="location"><div class="wrap block split"><div>${heading("Let’s find a time for you.")}<p>Request an appointment with ${c.doctor} or get directions to the clinic in Hanamkonda.</p><div class="actions">${book}${instagramButton}</div></div><div class="map"><iframe title="Google Maps — ${c.name}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(c.query)}&amp;output=embed" allowfullscreen></iframe><div>${heading(c.name)}<p>Hanamkonda, Telangana</p>${secondary(c.maps, "Open directions")}</div></div></div></section>`;
 
 const form = `<div class="booking-banner"><div class="wrap">
@@ -305,12 +309,33 @@ const pages: Record<string, string[]> = {
 const contactIcons = `<div class="contact-icons">
   <a class="pin" href="${c.maps}" target="_blank" rel="noopener noreferrer" aria-label="Open ${c.name} in Google Maps (new tab)">${icon("MapPin")}</a>
   <span class="phone-icon">${icon("Phone")}</span>
-  <span class="whatsapp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M3.7 16.8A9.5 9.5 0 1 1 7.3 20.3L2.3 21.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-    <path fill="currentColor" d="M8.4 6.9c.4 0 .6.1.8.6l1 2.3c.1.3.1.5-.1.8l-.8 1c-.2.2-.1.4 0 .6.9 1.5 2 2.4 3.6 3.1.3.1.5.1.7-.2l1-1.3c.2-.3.4-.3.7-.2l2.3 1.1c.4.2.4.3.4.6 0 1.5-1.4 2.6-3 2.5-3.9-.4-8.9-5.2-8.9-8.4 0-1.3 1-2.6 1.8-2.6Z"/>
-  </svg></span>
+  <span class="whatsapp">${whatsappIcon}</span>
 </div>`;
-const footer = `<footer><div class="wrap"><div><h3>${c.name}</h3><p>General medicine for Hanamkonda, Warangal and Kazipet.</p></div><div>${menu("")}</div><div>${link("/book", "Book Appointment")}${link("/#location", "Directions")}</div><div>${link(call, c.phone || "<span>Phone pending</span>")}${link(wa, c.whatsapp ? "WhatsApp" : "<span>WhatsApp pending</span>")}${ig}<p>${c.address}</p></div></div><div class="wrap legal">© ${new Date().getFullYear()} ${c.name}${link("/privacy", "Privacy Policy")}${link("/terms", "Terms and Conditions")}${link("/disclaimer", "Medical disclaimer")}</div></footer>`;
+const footer = `<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/"><img src="/footer-logo.svg" width="2068" height="510" alt="${c.name}"></a>
+      <p>General medicine for Hanamkonda, Warangal and Kazipet.</p>
+    </div>
+    <div class="footer-links">${menu("")}</div>
+    <div class="footer-actions">
+      ${link("/book","Book Appointment","Calendar")}
+      ${link("/#location","Directions","MapPin")}
+    </div>
+    <div class="footer-contact">
+      ${link(call,"Phone","Phone")}
+      ${link(wa,whatsappIcon+"WhatsApp")}
+      ${link(c.instagram,instagramIcon+"Instagram")}
+      <a class="footer-address" href="${c.maps}">${icon("MapPin")}<span>${c.address}</span></a>
+    </div>
+  </div>
+  <div class="legal">
+    <span>&copy; ${new Date().getFullYear()} ${c.name}</span>
+    ${link("/privacy","Privacy Policy")}
+    ${link("/terms","Terms and Conditions")}
+    ${link("/disclaimer","Medical disclaimer")}
+  </div>
+</footer>`;
 for (const [path, [title, body]] of Object.entries(pages)) {
   const description =
     title +
