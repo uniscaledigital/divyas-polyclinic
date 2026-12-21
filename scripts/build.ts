@@ -89,10 +89,10 @@ const visitUrl = (index: number) =>
   "/book?service=" + encodeURIComponent(c.services[index].name);
 const siteHeader = (path: string) => `<header class="site-header"><div class="wrap">
 ${brand}
-<button aria-label="Menu" aria-controls="nav" aria-expanded="false" id="toggle">${icon("Menu")}${icon("X")}</button>
-<nav id="nav">${menu(path)}${btn("/book", "Book a Visit", "CalendarCheck")}</nav>
+<details class="menu-disclosure"><summary id="toggle" aria-label="Menu" aria-controls="nav">${icon("Menu")}${icon("X")}</summary></details>
+<nav id="nav">${menu(path)}${btn(path === "/book" ? "#appointment" : "/book", "Book a Visit", "CalendarCheck")}</nav>
 <a class="call-now" aria-label="${c.phone ? "Call the clinic" : "Clinic contact details"}" href="${call}">${icon("PhoneCall")}<span>Call Now</span></a>
-${btn("/book", "Book a Visit", "CalendarCheck")}
+${btn(path === "/book" ? "#appointment" : "/book", "Book a Visit", "CalendarCheck")}
 </div></header>`;
 const hero = `<section class="welcome" aria-labelledby="welcome-title">
 <div class="intro-art">
@@ -286,7 +286,7 @@ const form = `<div class="booking-banner"><div class="wrap">
 <p>Tell us how you&rsquo;d like to consult. The clinic will confirm the appointment separately.</p>
 </div></div>
 <section class="wrap booking">
-<form method="post" action="/api/enquiry" data-hours="${JSON.stringify(c.hours)}">
+<form id="appointment" method="post" action="/api/enquiry" data-hours="${JSON.stringify(c.hours)}">
 <div class="wide form-title"><span class="step-icon">${icon("Calendar")}</span><div>${heading("Tell us about your visit.")}<p>Fields marked <span class="required">*</span> are required. Times are in IST.</p></div></div>
 <label>Full name<span class="field-control">${icon("User")}<input required name="name" autocomplete="name" maxlength="90" placeholder="Enter your full name"></span></label>
 <label>Mobile number<span class="field-control">${icon("Phone")}<input required name="mobile" autocomplete="tel-national" type="tel" pattern="[6-9][0-9]{9}" title="Enter 10 digits starting with 6, 7, 8 or 9" placeholder="10-digit Indian number"></span></label>
@@ -386,7 +386,7 @@ for (const [path, [title, body]] of Object.entries(pages)) {
     ", Hanamkonda. Explore consultations and directions for patients in Warangal and Kazipet.";
   save(
     path === "/" ? "index.html" : path.slice(1) + ".html",
-    `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | ${c.name}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${title} | ${c.name}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}/${c.exterior}">${live ? "" : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#6d0f72"><link rel="icon" href="/symbol.svg"><link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalClinic", name: c.name, logo: origin + "/logo.svg", address: c.address, url: origin, hasMap: c.maps })}</script></head><body>
+    `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | ${c.name}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${title} | ${c.name}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}/${c.exterior}">${live ? "" : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#6d0f72"><link rel="icon" href="/symbol.svg"><link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=2"><script defer src="/app.js?v=2"></script><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalClinic", name: c.name, logo: origin + "/logo.svg", address: c.address, url: origin, hasMap: c.maps })}</script></head><body>
  <a class="skip" href="#main">Skip to content</a>${siteHeader(path)}
  <main id="main" class="${path === "/" ? "homepage" : "inner-page"}">${body.startsWith("<") ? body : intro(title,title,body,"")}</main>
  ${contactIcons}${footer}</body></html>`,

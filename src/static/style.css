@@ -223,7 +223,7 @@ nav a {
   color: var(--ink);
   font-size: 0.95rem;
 }
-#toggle,
+.menu-disclosure,
 nav .btn,
 .phone {
   display: none;
@@ -541,7 +541,16 @@ nav a:not(.btn):active {
   .wrap {
     width: 90%;
   }
+  .menu-disclosure {
+    display: block;
+    order: 2;
+    flex: none;
+  }
+  #toggle::-webkit-details-marker {display:none}
   #toggle {
+    list-style:none;
+    cursor:pointer;
+    touch-action:manipulation;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -552,10 +561,10 @@ nav a:not(.btn):active {
     background: var(--soft);
   }
   #toggle svg:nth-child(2),
-  #toggle[aria-expanded="true"] svg:first-child {
+  .menu-disclosure[open] #toggle svg:first-child {
     display: none;
   }
-  #toggle[aria-expanded="true"] svg:nth-child(2) {
+  .menu-disclosure[open] #toggle svg:nth-child(2) {
     display: block;
   }
   header .wrap > .btn {
@@ -573,7 +582,7 @@ nav a:not(.btn):active {
     max-height: calc(100dvh - 5.375rem);
     overflow: auto;
   }
-  nav.open {
+  .menu-disclosure[open] + nav {
     display: grid;
     gap: 0.1875rem;
   }
@@ -763,7 +772,7 @@ nav a:not(.btn) {
     font-size: 0.9375rem;
     padding-inline: 1.125rem;
   }
-  nav.open {
+  .menu-disclosure[open] + nav {
     border-radius: 0 0 1.25rem 1.25rem;
   }
 }
@@ -888,12 +897,12 @@ figcaption:empty {
   }
 }
 @media (min-width: 480px) and (max-width: 1050px) and (max-height: 500px) {
-  nav.open {
+  .menu-disclosure[open] + nav {
     width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     padding: 0.625rem 4%;
   }
-  nav.open .btn {
+  .menu-disclosure[open] + nav .btn {
     grid-column: 1/-1;
   }
 }
@@ -1360,7 +1369,7 @@ body:has(.site-header:not(.raised)) .contact-icons,
     margin-left: auto;
     border: 1px solid var(--purple);
     border-radius: 50%;
-    width: clamp(2.25rem, 8.8vw, 2.875rem);
+    width: clamp(44px, 8.8vw, 2.875rem);
     aspect-ratio: 1;
     justify-content: center;
   }
@@ -1371,11 +1380,12 @@ body:has(.site-header:not(.raised)) .contact-icons,
   .site-header #toggle {
     background: none;
     border: 0;
-    width: clamp(2.125rem, 8vw, 3rem);
+    width: clamp(44px, 8vw, 3rem);
     min-height: 2.75rem;
   }
   .site-header #toggle svg {
-    width: 80%;
+    pointer-events: none;
+    width: 66%;
     height: auto;
   }
   .site-header nav {
@@ -1481,7 +1491,7 @@ body:has(.site-header:not(.raised)) .contact-icons,
   .welcome-actions .btn {
     width: 54.2cqw;
     font-size: 3.27cqw;
-    min-height: 9.25cqw;
+    min-height: max(40px, 9.25cqw);
     padding: 0.4em;
     gap: 0.7em;
   }
@@ -2175,8 +2185,8 @@ body:has(.site-header:not(.raised)) .contact-icons,
 .review-controls button {
   display: grid;
   place-items: center;
-  width: clamp(1.875rem, 2.2cqw, 2.5rem);
-  height: 2.25rem;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   padding: 0;
   color: #661077;
@@ -2643,7 +2653,7 @@ body:has(.booking) :is(.booking-end,.site-header) .btn:not(.outline):not(:hover)
     order:1;
   }
   body:has(.booking) .site-header .wrap > .btn svg {display:none}
-  body:has(.booking) .site-header #toggle {order:2}
+  body:has(.booking) .site-header .wrap > .btn {min-height:44px}
   .booking-banner:after {
     width:39%;
     aspect-ratio:430/231;

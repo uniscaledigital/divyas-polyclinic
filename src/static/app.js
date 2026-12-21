@@ -20,18 +20,30 @@ for (const reel of reels) {
     for (const other of reels) if (other !== reel) other.pause();
   });
 }
-const toggle = get("toggle");
-toggle.onclick = () =>
-  toggle.setAttribute(
-    "aria-expanded",
-    String(get("nav").classList.toggle("open")),
-  );
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && get("nav").classList.contains("open")) {
-    toggle.click();
-    toggle.focus();
+// Native disclosure handles touch and keyboard activation, even before this file loads.
+const header = document.querySelector("header");
+const disclosure = header.querySelector(".menu-disclosure");
+function closeMenu() {
+  disclosure.open = false;
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && disclosure.open) {
+    closeMenu();
+    get("toggle").focus();
   }
 });
+document.addEventListener("click", (event) => {
+  if (!header.contains(event.target) || event.target.closest("a")) closeMenu();
+});
+document.addEventListener("focusin", (event) => {
+  if (!header.contains(event.target)) closeMenu();
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) closeMenu();
+});
+const desktop = matchMedia("(min-width:1051px)");
+if (desktop.addEventListener) desktop.addEventListener("change", closeMenu);
+else desktop.addListener(closeMenu);
 const slider = get("review-slider");
 if (slider) {
   const dots = document.querySelectorAll(".review-controls [aria-current]");
@@ -264,7 +276,6 @@ if (form) {
     }
   };
 }
-const header = document.querySelector("header");
 const sectionLinks = [...header.querySelectorAll('nav a[href^="#"]')];
 const homeLink = header.querySelector('nav a[href="/"]');
 function updateSection() {
@@ -276,20 +287,10 @@ function updateSection() {
   if (active) homeLink.removeAttribute("aria-current");
   else homeLink.setAttribute("aria-current", "page");
 }
-if (sectionLinks.length) {
+if (document.querySelector(".homepage")) {
   window.addEventListener("hashchange", updateSection);
   updateSection();
 }
-function closeMenu() {
-  if (get("nav").classList.contains("open")) toggle.click();
-}
-document.addEventListener("click", (event) => {
-  if (!header.contains(event.target) || event.target.closest("a")) closeMenu();
-});
-document.addEventListener("focusin", (event) => {
-  if (!header.contains(event.target)) closeMenu();
-});
-matchMedia("(min-width:1051px)").addEventListener("change", closeMenu);
 const cardSections = document.querySelectorAll(
   ".consultation-links, .review-content, .inner-page .wrap, footer",
 );

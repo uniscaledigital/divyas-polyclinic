@@ -30,7 +30,15 @@ for (const file of readdirSync("public").filter((f) => f.endsWith(".html"))) {
     const prefix = file === "index.html" ? "" : "/";
     assert.ok(header.includes(`href="${prefix}#${section}"`), file + " " + section);
   }
-  assert.ok(header.includes('href="/doctor"') && header.includes('href="/book"'));
+  assert.ok(header.includes('href="/doctor"'));
+  const bookTarget = file === "book.html" ? "#appointment" : "/book";
+  assert.ok(header.includes(`href="${bookTarget}"`), file);
+  assert.ok(header.includes('<details class="menu-disclosure"><summary id="toggle"'));
+  assert.ok(header.includes('aria-controls="nav"'));
+  assert.ok(header.includes('<nav id="nav">'));
+  for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(html.includes(`id="${target}"`), file + " missing " + target);
+  }
   assert.equal(header.includes('href="/doctor" aria-current="page"'), file === "doctor.html");
   for (const match of html.matchAll(/(?:href|src)="\/([^?#"]*)/g)) {
     const p = match[1] || "index.html";
