@@ -1,4 +1,65 @@
 const get = (id) => document.getElementById(id);
+function playOpening() {
+  const opening = get("opening");
+  const brand = document.querySelector(".site-header .brand img");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!opening?.hidden || !brand || !opening.animate || reduced.matches) return;
+
+  const logo = get("opening-logo");
+  const events = new AbortController();
+  function finish() {
+    events.abort();
+    clearTimeout(timeout);
+    opening.hidden = true;
+    opening.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+  }
+  const timeout = setTimeout(finish, 2400);
+  for (const event of ["keydown", "pointerdown", "wheel", "pagehide", "orientationchange"]) {
+    window.addEventListener(event, finish, { signal: events.signal, passive: true });
+  }
+  reduced.addEventListener("change", finish, { signal: events.signal });
+  opening.hidden = false;
+  const target = brand.getBoundingClientRect();
+  const box = logo.getBoundingClientRect();
+  const dx = target.left - box.left + (target.width - box.width) / 2;
+  const dy = target.top - box.top + (target.height - box.height) / 2;
+  function move(element, frames, duration, delay, easing = "cubic-bezier(.22,.8,.22,1)") {
+    return element.animate(frames, { duration, delay, easing, fill: "both" });
+  }
+  move(opening.querySelector("path"), { strokeDashoffset: [1, 0] }, 680, 0, "ease-in-out");
+  move(get("pulse"), { opacity: [1, 0] }, 180, 560);
+  move(get("opening-mark"), [
+    { opacity: 0, transform: "translateX(37.5%) scale(.84)" },
+    { opacity: 1, transform: "translateX(37.5%)", offset: .35 },
+    { opacity: 1, transform: "none" },
+  ], 610, 535);
+  move(get("opening-name"), {
+    clipPath: ["inset(0 75% 0 25%)", "inset(0 0 0 25%)"],
+    opacity: [0, 1],
+  }, 440, 770);
+  move(get("curtain"), { opacity: [1, 0] }, 440, 1480, "ease-in-out");
+  move(logo, {
+    transform: ["none", `translate(${dx}px, ${dy}px) scale(${target.width / box.width})`],
+  }, 590, 1330, "cubic-bezier(.65,0,.25,1)").onfinish = finish;
+}
+if (get("opening")) {
+  // Section links should land immediately, even when arriving from another page.
+  if (!location.hash && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+    playOpening();
+  }
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || !event.target.closest('a[href="/"]')) return;
+    event.preventDefault();
+    if (location.hash || location.search) {
+      history.pushState(null, "", "/");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    playOpening();
+  });
+}
+
 const reels = document.querySelectorAll(".reel-pair video");
 for (const reel of reels) {
   // The original covers include a play symbol. Make the entire cover tappable.
@@ -317,41 +378,51 @@ addEventListener("resize", updateHeader);
 addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
-// Animate each group once. Content stays visible without JS or observer support.
-if (
-  "IntersectionObserver" in window &&
-  !matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
+// Reveal copy once per page view. Controls and their hit areas stay in place.
+if ("IntersectionObserver" in window) {
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const entrance = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (motion.matches && !target.matches(":focus-within")) {
+        target.classList.add("arriving");
+      }
+    }
+  });
   const finish = (event) => {
-    if (event.animationName === "enter-side")
+    if (event.animationName === "enter-side") {
       event.target.classList.remove("arriving");
+    }
   };
   document.addEventListener("animationend", finish);
   document.addEventListener("animationcancel", finish);
-  const entrance = new IntersectionObserver(
-    (entries, observer) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        if (!target.matches(":focus-within")) target.classList.add("arriving");
-      }
-    },
-    { rootMargin: "0px 0px -48px 0px" },
-  );
 
-  const groups = document.querySelectorAll(
-    "main .split > div, main .block > h2, main .cards > article, main .summary .wrap > div, main .narrow > p, #channels > p",
-  );
-  groups.forEach((group, index) => {
-    // Leave the initial viewport and restored scroll position undisturbed.
-    if (group.getBoundingClientRect().top < window.innerHeight - 48) return;
-    const paired = group.parentElement.matches(
-      ".split, .cards, .summary .wrap",
-    );
-    const order = paired
-      ? Array.from(group.parentElement.children).indexOf(group)
-      : index;
-    group.dataset.enter = order % 2 ? "right" : "left";
-    entrance.observe(group);
-  });
+  // Keep the heading and supporting copy in sequence, even on short pages.
+  function reveal(selector, direction, delay = 0) {
+    for (const element of document.querySelectorAll(selector)) {
+      element.dataset.enter = direction;
+      element.dataset.delay = String(delay);
+      entrance.observe(element);
+    }
+  }
+
+  reveal(".care-label, .booking-banner .consult-label, .intro .crumb, .doctor-profile .crumb", "left");
+  reveal("main h1", "left", 1);
+  reveal(".welcome-copy p, .booking-banner p, .intro p, .doctor-profile .credentials", "left", 2);
+
+  reveal(".consult-intro, .meet-welcome, .visit-label, .review-intro > div:first-child > h2, .review-label", "left");
+  reveal(".visit-card:first-child :is(h3,p), .meet-copy h2, #location-heading, .review-intro > div:first-child > p", "left", 1);
+  reveal(".visit-card:nth-child(2) :is(h3,p), #reels-title", "up", 1);
+  reveal(".visit-card:last-child :is(h3,p), #clinic-heading, .topics h3", "right");
+  reveal(".meet-copy p, #location .visit-copy p", "left", 2);
+  reveal("#clinic p, .topics ul, .visit-map h3, .visit-map p", "right", 1);
+  reveal(".reel-pair figure:first-child figcaption, .review:nth-child(odd) blockquote", "left");
+  reveal(".reel-pair figure:last-child figcaption, .review:nth-child(even) blockquote", "right");
+
+  reveal(".split h2, .booking .panel h2", "right");
+  reveal(".split p:not(.credentials), .booking .panel li", "right", 1);
+  reveal(".form-title, .booking-end .preview-note, .footer-brand p", "left");
+  reveal(".footer-links, .footer-actions, footer .legal", "up", 1);
+  reveal(".footer-contact", "right", 2);
 }
