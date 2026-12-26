@@ -90,7 +90,7 @@ const visitUrl = (index: number) =>
 const opening = `<div id="opening" hidden aria-hidden="true">
 <div id="curtain" aria-hidden="true">
 <svg id="pulse" viewBox="0 0 460 110" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
-<defs><linearGradient id="beat"><stop stop-color="#68026a"/><stop offset=".46" stop-color="#8a1885"/><stop offset=".6" stop-color="#009e49"/><stop offset="1" stop-color="#009e49"/></linearGradient></defs>
+<defs><linearGradient id="beat"><stop stop-color="#07599B"/><stop offset=".46" stop-color="#07599B"/><stop offset=".6" stop-color="#3999DE"/><stop offset="1" stop-color="#3999DE"/></linearGradient></defs>
 <path pathLength="1" stroke="url(#beat)" d="M2 55H148 Q156 55 162 48 T177 55H199L210 69 226 8 241 97 254 45 262 55H283 Q291 55 299 46 T318 55H458"/>
 </svg>
 </div>
@@ -112,15 +112,15 @@ const hero = `<section class="welcome" aria-labelledby="welcome-title">
     <div class="portrait-photo">
       <img src="/${c.portrait}" width="1080" height="1080" fetchpriority="high" alt="${c.doctor}">
       <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <defs><linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cb91c5"/><stop offset="1" stop-color="#541352"/></linearGradient></defs>
+        <defs><linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3999DE"/><stop offset="1" stop-color="#07599B"/></linearGradient></defs>
         <path fill="url(#ribbon)" d="M100 0C84 11 83 36 69 51Q76 55 79 69Q87 79 86 89L100 90Z"/>
-        <path fill="#561455" opacity=".31" d="M100 24C94 37 87 55 79 67Q86 80 87 89H100Z"/>
+        <path fill="#06447B" opacity=".31" d="M100 24C94 37 87 55 79 67Q86 80 87 89H100Z"/>
       </svg>
     </div>
   </div>
   <svg class="gold-curve" viewBox="0 0 1600 690" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="foil" x2="0" y2="1"><stop stop-color="#ce974a"/><stop offset=".65" stop-color="#fce2a0"/><stop offset="1" stop-color="#ce9650"/></linearGradient></defs>
-    <path fill="#fdfbfb" d="M0 0H850V179C850 477 707 483 707 690H0Z"/>
+    <path fill="#F7FBFF" d="M0 0H850V179C850 477 707 483 707 690H0Z"/>
     <path fill="url(#foil)" d="M850 179C850 477 705 483 705 690H733C733 483 856 477 850 179"/>
   </svg>
 </div>
@@ -164,8 +164,8 @@ const services = `<section id="services" class="consultations" aria-labelledby="
   )
   .join("")}</div>
 <svg class="consult-wave" viewBox="0 0 1100 110" preserveAspectRatio="none" aria-hidden="true">
-  <path fill="#f3ebfa" d="M0 35Q120 10 525 89C710 25 895 -25 1100 15V110H0Z"/>
-  <path fill="#eadcf6" d="M0 35C160 1 380 94 660 94S940 28 1100 55V110H0Z"/>
+  <path fill="#EAF6FF" d="M0 35Q120 10 525 89C710 25 895 -25 1100 15V110H0Z"/>
+  <path fill="#CBE6F9" d="M0 35C160 1 380 94 660 94S940 28 1100 55V110H0Z"/>
 </svg>
 </section>`;
 const profile = `<section class="meet-doctor" aria-labelledby="meet-title">
@@ -177,15 +177,15 @@ const profile = `<section class="meet-doctor" aria-labelledby="meet-title">
   </div>
   <svg class="meet-portrait" viewBox="0 0 740 720" role="img" aria-label="${c.doctor}">
     <defs>
-      <linearGradient id="meet-blush" x2=".8" y2="1"><stop stop-color="#f7e8fb"/><stop offset="1" stop-color="#ce90cd"/></linearGradient>
+      <linearGradient id="meet-blush" x2=".8" y2="1"><stop stop-color="#EAF6FF"/><stop offset="1" stop-color="#8ACDF9"/></linearGradient>
       <path id="meet-frame" d="M277 60C433 -22 603 72 674 226C759 411 727 635 544 689C372 741 169 712 88 497C30 344 24 135 98 71C146 29 201 42 277 60Z"/>
       <clipPath id="meet-crop"><use href="#meet-frame"/></clipPath>
     </defs>
-    <path d="M346 114C755 -126 788 56 685 428" stroke="#ed80f1" stroke-width="3" fill="none"/>
+    <path d="M346 114C755 -126 788 56 685 428" stroke="#8ACDF9" stroke-width="3" fill="none"/>
     <path d="M100 302C-141 583 99 814 340 662L515 418Z" fill="url(#meet-blush)"/>
     <g clip-path="url(#meet-crop)">
       <image href="/${c.portrait}" x="34" y="30" width="690" height="690"/>
-      <path d="M182 39Q278 50 408 107L470 4H182Z" fill="#f3dcf5" opacity=".46"/>
+      <path d="M182 39Q278 50 408 107L470 4H182Z" fill="#CBE6F9" opacity=".46"/>
     </g>
     <use href="#meet-frame" fill="none" stroke="white" stroke-width="5"/>
   </svg>
@@ -245,8 +245,8 @@ const google = `<svg class="google-g" aria-hidden="true" viewBox="0 0 24 24">
 <path fill="#ea4335" d="M12 4.7c1.78 0 3.37.62 4.6 1.8L20 3.1A11.6 11.6 0 0 0 12 0 12 12 0 0 0 1.23 6.65l3.99 3.1A7.2 7.2 0 0 1 12 4.7Z"/></svg>`;
 const reviews = `<section id="reviews" aria-labelledby="reviews-title">
 <svg class="review-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none">
-<path fill="#ecd7fa" d="M0 8C140 12 275 146 585 99S985 0 1200 17V100H0Z"/>
-<path fill="#dcb0f3" opacity=".55" d="M0 54Q200 130 600 100C990 130 1010 30 1200 42V100H0Z"/>
+<path fill="#CBE6F9" d="M0 8C140 12 275 146 585 99S985 0 1200 17V100H0Z"/>
+<path fill="#B0DBFA" opacity=".55" d="M0 54Q200 130 600 100C990 130 1010 30 1200 42V100H0Z"/>
 </svg>
 <div class="home-stage"><div class="review-content"><div class="review-intro">
 <div><span class="review-label">${icon("Star")}Patient Reviews</span>
@@ -400,7 +400,7 @@ for (const [path, [title, body]] of Object.entries(pages)) {
     ", Hanamkonda. Explore consultations and directions for patients in Warangal and Kazipet.";
   save(
     path === "/" ? "index.html" : path.slice(1) + ".html",
-    `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | ${c.name}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${title} | ${c.name}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}/${c.exterior}">${live ? "" : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#6d0f72"><link rel="icon" href="/symbol.svg"><link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=3"><script defer src="/app.js?v=3"></script><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalClinic", name: c.name, logo: origin + "/logo.svg", address: c.address, url: origin, hasMap: c.maps })}</script></head><body>
+    `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | ${c.name}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${title} | ${c.name}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}/${c.exterior}">${live ? "" : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#07599B"><link rel="icon" href="/symbol.svg"><link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=4"><script defer src="/app.js?v=3"></script><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalClinic", name: c.name, logo: origin + "/logo.svg", address: c.address, url: origin, hasMap: c.maps })}</script></head><body>
  <a class="skip" href="#main">Skip to content</a>${siteHeader(path)}
  <main id="main" class="${path === "/" ? "homepage" : "inner-page"}">${body.startsWith("<") ? body : intro(title,title,body,"")}</main>
  ${contactIcons}${footer}${path === "/" ? opening : ""}</body></html>`,
