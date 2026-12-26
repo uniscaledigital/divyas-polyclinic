@@ -141,7 +141,7 @@ ${link("/#location", "<span>Follow-up<br>&amp; Ongoing Care</span>", "Users")}
 </div>
 <div class="visit-strip">
 ${link(c.maps, "<span>Hanamkonda, <br>Telangana</span>", "MapPin")}
-${link("/timings", `<span>Mon – Sat<br>${displayHours(1)}</span>`, "Clock")}
+${link("/timings", `<span>Mon – Sun<br>${displayHours(1)}</span>`, "Clock")}
 ${link("/book", "<span>Same-Day<br>Appointments</span>", "CalendarCheck")}
 ${link("#reviews", "<span>" + c.reviewSnapshot.rating + " / 5<br>Google Reviews</span>", "Star")}
 </div></section>`;
@@ -203,7 +203,7 @@ const doctorPage = `<section class="wrap block split doctor-profile">
   </div>
 </section>`;
 const table = (days: string[]) =>
-  `<table aria-label="Clinic hours"><tbody>${days.map((day, index) => `<tr><th scope="row">${day}</th><td>${displayHours(index + 1)}</td></tr>`).join("")}</tbody></table>`;
+  `<table aria-label="Clinic hours"><tbody>${days.map((day, index) => `<tr><th scope="row">${day}</th><td>${displayHours((index + 1) % 7)}</td></tr>`).join("")}</tbody></table>`;
 
 const clinic = `<section id="clinic" class="visit-section" aria-labelledby="clinic-heading">
   <div class="clinic-frame">${photo("clinic")}</div>
@@ -344,7 +344,7 @@ const pages: Record<string, string[]> = {
       "Weekly schedule",
       "When to <em>visit.</em>",
       "Check appointment availability with the clinic before making the trip.",
-      `<section class="wrap block split">${table(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"])}<div><h2>Confirm before you travel.</h2><p>Choose a preferred date and time when you request an appointment. The clinic will confirm the slot.</p>${book}</div></section>`,
+      `<section class="wrap block split">${table(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])}<div><h2>Confirm before you travel.</h2><p>Choose a preferred date and time when you request an appointment. The clinic will confirm the slot.</p>${book}</div></section>`,
     ),
   ],
   "/book": ["Book an appointment", form],

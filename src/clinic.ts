@@ -60,7 +60,7 @@ export const clinic = {
     Certifications: "",
     Achievements: "",
   },
-  hours: [null, ...Array.from({ length: 6 }, () => [10, 20])],
+  hours: Array.from({ length: 7 }, () => [10, 20]),
   services: [
     {
       name: "General Consultation",
@@ -118,7 +118,7 @@ export function validate(data: Record<string, string>, now = india()) {
   )
     return "Choose today or a future date.";
   const hours = clinic.hours[d.getUTCDay()];
-  if (!hours) return "The clinic is closed on Sundays. Choose Monday through Saturday.";
+  if (!hours) return "The clinic is closed on this date. Choose another day.";
   const [start, end] = hours;
   if (
     !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) ||

@@ -9,7 +9,7 @@ Project reference for future website work. Use the frontend-design skill when bu
 - Category — General practitioner
 - Address as listed — Fire Station Road, Bus Stand, Circle, Kaloji Marg, opposite KUDA complex, near Hanamkonda, Laxmipuram, Kakaji Nagar Colony, Hanamkonda, Telangana 506001
 - Plus code — 2H28+V5 Hanamkonda, Telangana
-- Hours — 10 am to 8 pm Monday through Saturday. Closed on Sundays. Holiday hours may vary. Check doctor availability separately.
+- Hours — 10 am to 8 pm daily. Holiday hours may vary. Check doctor availability separately.
 - Google displayed 5.0 from 87 reviews, with 86 five-star ratings and one four-star rating. Recheck before publishing.
 - Five photos listed. No phone number or website shown.
 

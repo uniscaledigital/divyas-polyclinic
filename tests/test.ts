@@ -11,13 +11,13 @@ const good = {
   service: "General Consultation",
 };
 assert.equal(validate(good, now), "");
-assert.doesNotMatch(readFileSync("public/timings.html", "utf8"), /Sunday/i);
-const monday = { ...good, date: "2026-12-21" };
-for (const time of ["09:59", "20:00"]) assert.ok(validate({ ...monday, time }, now));
-for (const time of ["10:00", "19:00", "19:59"]) assert.equal(validate({ ...monday, time }, now), "");
+assert.match(readFileSync("public/timings.html", "utf8"), /Sunday<\/th><td>10:00 AM – 8:00 PM/);
+for (const date of ["2026-12-20", "2026-12-21"]) {
+  for (const time of ["09:59", "20:00"]) assert.ok(validate({ ...good, date, time }, now));
+  for (const time of ["10:00", "19:00", "19:59"]) assert.equal(validate({ ...good, date, time }, now), "");
+}
 for (const change of [
   { date: "2026-12-18" },
-  { date: "2026-12-20" },
   { time: "10:30" },
   { time: "20:00" },
   { mobile: "123" },

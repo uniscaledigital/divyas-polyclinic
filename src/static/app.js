@@ -279,7 +279,7 @@ if (form) {
     const row = rows[new Date(date.value + "T00:00:00Z").getUTCDay()];
     if (!row) {
       time.disabled = true;
-      date.setCustomValidity("The clinic is closed on Sundays. Choose Monday through Saturday.");
+      date.setCustomValidity("The clinic is closed on this date. Choose another day.");
       date.checkValidity();
       return;
     }
