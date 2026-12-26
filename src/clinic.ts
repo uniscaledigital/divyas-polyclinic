@@ -36,7 +36,7 @@ export const clinic = {
     ],
   },
   name: "Dr. Divya’s Polyclinic",
-  doctor: "Dr. Divya Dhatri",
+  doctor: "Dr. Divya Dhathri",
   degree: "MBBS, MD",
   role: "General Physician",
   address:
@@ -51,7 +51,7 @@ export const clinic = {
   portrait: "dr-divya.png",
   sample: false,
   exterior: "clinic.webp",
-  bio: "Dr. Divya Dhatri is a general physician at Dr. Divya’s Polyclinic in Hanamkonda. Her consultations start with your questions, with time to discuss your concerns and understand the next steps.",
+  bio: "Dr. Divya Dhathri is a general physician at Dr. Divya’s Polyclinic in Hanamkonda. Her consultations start with your questions, with time to discuss your concerns and understand the next steps.",
   education: {
     "Medical college": "",
     Graduation: "",
