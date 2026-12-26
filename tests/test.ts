@@ -1,23 +1,25 @@
 import { validate, india } from "../src/clinic.ts";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
-const now = india(new Date("2026-12-20T05:00:00Z"));
+const now = india(new Date("2026-12-19T05:00:00Z"));
 const good = {
   name: "Test",
   mobile: "9000000000",
-  date: "2026-12-20",
+  date: "2026-12-19",
   time: "11:00",
   mode: "In-clinic",
   service: "General Consultation",
 };
 assert.equal(validate(good, now), "");
+assert.doesNotMatch(readFileSync("public/timings.html", "utf8"), /Sunday/i);
 const monday = { ...good, date: "2026-12-21" };
-for (const time of ["09:59", "19:00"]) assert.ok(validate({ ...monday, time }, now));
-for (const time of ["10:00", "18:59"]) assert.equal(validate({ ...monday, time }, now), "");
+for (const time of ["09:59", "20:00"]) assert.ok(validate({ ...monday, time }, now));
+for (const time of ["10:00", "19:00", "19:59"]) assert.equal(validate({ ...monday, time }, now), "");
 for (const change of [
-  { date: "2026-12-19" },
+  { date: "2026-12-18" },
+  { date: "2026-12-20" },
   { time: "10:30" },
-  { time: "15:00" },
+  { time: "20:00" },
   { mobile: "123" },
   { mode: "Online" },
   { email: "invalid" },

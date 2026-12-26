@@ -104,7 +104,7 @@ ${brand}
 ${btn(path === "/book" ? "#appointment" : "/book", "Book a Visit", "CalendarCheck")}
 </div></header>`;
 const displayHours = (day: number) => c.hours[day]
-  .map(hour => `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}`)
+  ?.map(hour => `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}`)
   .join(" – ");
 const hero = `<section class="welcome" aria-labelledby="welcome-title">
 <div class="intro-art">
@@ -203,7 +203,7 @@ const doctorPage = `<section class="wrap block split doctor-profile">
   </div>
 </section>`;
 const table = (days: string[]) =>
-  `<table aria-label="Clinic hours"><tbody>${days.map((day, index) => `<tr><th scope="row">${day}</th><td>${day === "Sunday" ? "Confirm with clinic" : displayHours(index + 1)}</td></tr>`).join("")}</tbody></table>`;
+  `<table aria-label="Clinic hours"><tbody>${days.map((day, index) => `<tr><th scope="row">${day}</th><td>${displayHours(index + 1)}</td></tr>`).join("")}</tbody></table>`;
 
 const clinic = `<section id="clinic" class="visit-section" aria-labelledby="clinic-heading">
   <div class="clinic-frame">${photo("clinic")}</div>
@@ -344,7 +344,7 @@ const pages: Record<string, string[]> = {
       "Weekly schedule",
       "When to <em>visit.</em>",
       "Check appointment availability with the clinic before making the trip.",
-      `<section class="wrap block split">${table(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])}<div><h2>Confirm before you travel.</h2><p>Choose a preferred date and time when you request an appointment. The clinic will confirm the slot.</p>${book}</div></section>`,
+      `<section class="wrap block split">${table(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"])}<div><h2>Confirm before you travel.</h2><p>Choose a preferred date and time when you request an appointment. The clinic will confirm the slot.</p>${book}</div></section>`,
     ),
   ],
   "/book": ["Book an appointment", form],

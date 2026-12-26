@@ -269,6 +269,7 @@ if (form) {
   const result = get("result");
   function bounds() {
     clock();
+    time.disabled = false;
     if (!date.value) {
       date.setCustomValidity("");
       time.removeAttribute("min");
@@ -276,7 +277,12 @@ if (form) {
       return;
     }
     const row = rows[new Date(date.value + "T00:00:00Z").getUTCDay()];
-    if (!row) return;
+    if (!row) {
+      time.disabled = true;
+      date.setCustomValidity("The clinic is closed on Sundays. Choose Monday through Saturday.");
+      date.checkValidity();
+      return;
+    }
     const [start, end] = row;
     const now = new Date(Date.now() + 19800000);
     let min = start * 60;
