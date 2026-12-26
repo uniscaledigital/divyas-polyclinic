@@ -103,6 +103,9 @@ ${brand}
 <a class="call-now" aria-label="${c.phone ? "Call the clinic" : "Clinic contact details"}" href="${call}">${icon("PhoneCall")}<span>Call Now</span></a>
 ${btn(path === "/book" ? "#appointment" : "/book", "Book a Visit", "CalendarCheck")}
 </div></header>`;
+const displayHours = (day: number) => c.hours[day]
+  .map(hour => `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}`)
+  .join(" – ");
 const hero = `<section class="welcome" aria-labelledby="welcome-title">
 <div class="intro-art">
   <div class="portrait-frame">
@@ -138,7 +141,7 @@ ${link("/#location", "<span>Follow-up<br>&amp; Ongoing Care</span>", "Users")}
 </div>
 <div class="visit-strip">
 ${link(c.maps, "<span>Hanamkonda, <br>Telangana</span>", "MapPin")}
-${link("/timings", "<span>Mon – Sat<br>9:00 AM – 7:00 PM</span>", "Clock")}
+${link("/timings", `<span>Mon – Sat<br>${displayHours(1)}</span>`, "Clock")}
 ${link("/book", "<span>Same-Day<br>Appointments</span>", "CalendarCheck")}
 ${link("#reviews", "<span>" + c.reviewSnapshot.rating + " / 5<br>Google Reviews</span>", "Star")}
 </div></section>`;
@@ -200,7 +203,7 @@ const doctorPage = `<section class="wrap block split doctor-profile">
   </div>
 </section>`;
 const table = (days: string[]) =>
-  `<table aria-label="Clinic hours"><tbody>${days.map((day) => `<tr><th scope="row">${day}</th><td>Confirm with clinic</td></tr>`).join("")}</tbody></table>`;
+  `<table aria-label="Clinic hours"><tbody>${days.map((day, index) => `<tr><th scope="row">${day}</th><td>${day === "Sunday" ? "Confirm with clinic" : displayHours(index + 1)}</td></tr>`).join("")}</tbody></table>`;
 
 const clinic = `<section id="clinic" class="visit-section" aria-labelledby="clinic-heading">
   <div class="clinic-frame">${photo("clinic")}</div>

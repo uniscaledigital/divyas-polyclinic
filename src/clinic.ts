@@ -60,13 +60,13 @@ export const clinic = {
     Certifications: "",
     Achievements: "",
   },
-  hours: [[10, 15], ...Array.from({ length: 6 }, () => [9, 20])],
+  hours: [[10, 15], ...Array.from({ length: 6 }, () => [10, 19])],
   services: [
     {
       name: "General Consultation",
       mode: "In-clinic",
       duration: "15–20 minutes",
-      price: 600,
+      price: 300,
       icon: "Stethoscope",
       description:
         "Meet the doctor in person to discuss your health concerns and next steps.",
@@ -75,7 +75,7 @@ export const clinic = {
       name: "Video Consultation",
       mode: "Online",
       duration: "",
-      price: 500,
+      price: 300,
       icon: "Video",
       description:
         "Speak with the doctor by video. Ask the clinic whether a remote visit suits your needs.",

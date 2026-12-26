@@ -11,6 +11,9 @@ const good = {
   service: "General Consultation",
 };
 assert.equal(validate(good, now), "");
+const monday = { ...good, date: "2026-12-21" };
+for (const time of ["09:59", "19:00"]) assert.ok(validate({ ...monday, time }, now));
+for (const time of ["10:00", "18:59"]) assert.equal(validate({ ...monday, time }, now), "");
 for (const change of [
   { date: "2026-12-19" },
   { time: "10:30" },

@@ -7,8 +7,8 @@ Run with Node 24. From this folder run npm ci, npm run build, npm test and npm s
 - The supplied doctor photo is in src/static/dr-divya.png. The supplied purple and green logo is in assets/brand.png. The build generates the wordmark and browser icon. Approve or replace the AI-adjusted clinic photograph, particularly its lettering.
 - Confirm spelling of Dr. Divya Dhathri, MBBS, MD and general physician designation. Supply final bio, college, graduation, experience, registration, certifications and achievements where applicable. Empty fields stay hidden.
 - Supply phone including country code, WhatsApp digits including country code without +, email, and approved enquiry destination. No phone or inbox has been invented. Floating contact controls appear once both numbers exist.
-- Confirm hours. The supplied design brief says Monday through Saturday 9 am to 8 pm and Sunday 10 am to 3 pm. Maps previously listed 10 am to 8 pm daily. Preview uses the brief for status and form validation.
-- Confirm in-person ₹600 for 15–20 minutes, online ₹500, and ₹1,500 for vitals, BP, blood sugar and ECG. These are brief values.
+- Monday through Saturday hours are 10 am to 7 pm. Confirm Sunday hours before publishing them. Booking currently uses 10 am to 3 pm on Sunday.
+- General and online consultations cost ₹300 each. Confirm the 15–20 minute visit duration and the ₹1,500 check-up fee for vitals, BP, blood sugar and ECG.
 - Verify the Maps address and entrance with the client. The profile URL comes from the brief. 
 - Obtain approval for the draft privacy notice, retention and deletion process, terms and disclaimer. Set the final domain and provide a clinic-managed HTTPS enquiry receiver.
 
