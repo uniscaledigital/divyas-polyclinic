@@ -966,21 +966,34 @@ figcaption:empty {
   width: 46%;
   height: 46%;
 }
-.contact-icons .pin {
+.contact-icons a {
   pointer-events: auto;
+  transition: background-color var(--speed), transform var(--speed);
+}
+.contact-icons a:active { transform: scale(.95); }
+.contact-icons .pin {
   background: var(--ocean);
 }
 .contact-icons .pin:is(:hover, :active) {
   background: var(--ocean-dark);
 }
-.contact-icons .pin:focus-visible {
+.contact-icons a:focus-visible {
   box-shadow: 0 0 0 0.25rem white;
 }
 .contact-icons .phone-icon {
   background: #2563eb;
 }
 .contact-icons .whatsapp {
-  background: #25d366;
+  background: #12894c;
+}
+.contact-icons .whatsapp:is(:hover,:active) { background: #096838; }
+.contact-icons .phone-icon:is(:hover,:active) { background: #174ac6; }
+.contact-icons a::before {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
 }
 .contact-icons .whatsapp svg {
   width: 52%;
@@ -2806,6 +2819,15 @@ footer svg {width: 1.45em;height: 1.45em}
 .footer-grid .footer-actions {gap:1.2em;padding-inline:1.6rem .5rem}
 .footer-grid .footer-contact {padding-right:0;gap:.7em}
 .footer-contact a {font-weight:600}
+.phone-row {display:flex; align-items:center; gap:.5rem}
+.phone-row a {min-height:44px; white-space:nowrap}
+.phone-row a:last-child {
+  justify-content:center;
+  width:44px;
+  border-radius:50%;
+  background:#ffffff20;
+}
+.phone-row a:last-child:is(:hover,:focus-visible,:active) {background:#096838}
 .footer-contact .footer-address {
   align-items: flex-start;
   font-size: .91em;

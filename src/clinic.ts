@@ -45,8 +45,8 @@ export const clinic = {
   query:
     "Dr. Divya’s Polyclinic, Fire Station Road, Hanamkonda, Telangana 506001",
   instagram: "https://www.instagram.com/dr.divya_dhathri/",
-  phone: "",
-  whatsapp: "",
+  phone: "+919505822497",
+  alternatePhone: "+918121353600",
   email: "",
   portrait: "dr-divya.png",
   sample: false,

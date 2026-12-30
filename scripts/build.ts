@@ -37,7 +37,6 @@ if (
   (c.sample ||
     !c.phone ||
     !c.email ||
-    !c.whatsapp ||
     !process.env.SITE_URL?.startsWith("https://"))
 )
   throw Error("Complete clinic details before publishing");
@@ -72,8 +71,8 @@ const brand = link(
   "",
   "brand",
 );
-const wa = c.whatsapp ? "https://wa.me/" + c.whatsapp : "/#location";
-const call = c.phone ? "tel:" + c.phone : "/#location";
+const call = "tel:" + c.phone;
+const chat = (phone: string) => "https://wa.me/" + phone.replace(/\D/g, "");
 copyFileSync(
   "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
   "public/serif.woff2",
@@ -361,11 +360,14 @@ const pages: Record<string, string[]> = {
     "This site provides general information and cannot diagnose or treat you. Consult a qualified professional for individual advice. Do not use this form for emergencies.",
   ],
 };
-// Only the map pin is active. Phone and WhatsApp are placeholders.
+const phoneRow = (phone: string) => `<div class="phone-row">
+  <a href="tel:${phone}" aria-label="Call ${phone}">${icon("Phone")}${phone.replace(/^\+91(\d{5})/, "+91 $1 ")}</a>
+  <a href="${chat(phone)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${phone} (new tab)" title="WhatsApp ${phone}">${whatsappIcon}</a>
+</div>`;
 const contactIcons = `<div class="contact-icons">
   <a class="pin" href="${c.maps}" target="_blank" rel="noopener noreferrer" aria-label="Open ${c.name} in Google Maps (new tab)">${icon("MapPin")}</a>
-  <span class="phone-icon">${icon("Phone")}</span>
-  <span class="whatsapp">${whatsappIcon}</span>
+  <a class="phone-icon" href="${call}" aria-label="Call the clinic at ${c.phone}" title="Call ${c.phone}">${icon("Phone")}</a>
+  <a class="whatsapp" href="${chat(c.phone)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp the clinic at ${c.phone} (new tab)" title="WhatsApp ${c.phone}">${whatsappIcon}</a>
 </div>`;
 const footer = `<footer>
   <div class="footer-grid">
@@ -379,8 +381,8 @@ const footer = `<footer>
       ${link("/#location","Directions","MapPin")}
     </div>
     <div class="footer-contact">
-      ${link(call,"Phone","Phone")}
-      ${link(wa,whatsappIcon+"WhatsApp")}
+      ${phoneRow(c.phone)}
+      ${phoneRow(c.alternatePhone)}
       ${link(c.instagram,instagramIcon+"Instagram")}
       <a class="footer-address" href="${c.maps}">${icon("MapPin")}<span>${c.address}</span></a>
     </div>

@@ -36,6 +36,14 @@ for (const file of readdirSync("public").filter((f) => f.endsWith(".html"))) {
     assert.ok(header.includes(`href="${prefix}#${section}"`), file + " " + section);
   }
   assert.ok(header.includes('href="/doctor"'));
+  assert.ok(header.includes('href="tel:+919505822497"'), file);
+  for (const number of ["919505822497", "918121353600"]) {
+    const footer = html.slice(html.indexOf("<footer>"));
+    assert.ok(footer.includes(`href="tel:+${number}"`), file);
+    assert.ok(footer.includes(`href="https://wa.me/${number}"`), file);
+  }
+  assert.match(html, /class="phone-icon" href="tel:\+919505822497"/);
+  assert.match(html, /class="whatsapp" href="https:\/\/wa.me\/919505822497"/);
   const bookTarget = file === "book.html" ? "#appointment" : "/book";
   assert.ok(header.includes(`href="${bookTarget}"`), file);
   assert.ok(header.includes('<details class="menu-disclosure"><summary id="toggle"'));

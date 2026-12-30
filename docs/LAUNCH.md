@@ -6,7 +6,7 @@ Run with Node 24. From this folder run npm ci, npm run build, npm test and npm s
 
 - The supplied doctor photo is in src/static/dr-divya.png. The supplied blue and green artwork is in assets/clinic-logo.png. The build generates the wordmark and browser icon. Approve or replace the AI-adjusted clinic photograph, particularly its lettering.
 - Confirm spelling of Dr. Divya Dhathri, MBBS, MD and general physician designation. Supply final bio, college, graduation, experience, registration, certifications and achievements where applicable. Empty fields stay hidden.
-- Supply phone including country code, WhatsApp digits including country code without +, email, and approved enquiry destination. No phone or inbox has been invented. Floating contact controls appear once both numbers exist.
+- The first number on the clinic artwork is the primary contact. Confirm WhatsApp availability on both listed numbers. Supply email and approved enquiry destination.
 - Clinic hours are 10 am to 8 pm daily.
 - General and online consultations cost ₹300 each. Confirm the 15–20 minute visit duration and the ₹1,500 check-up fee for vitals, BP, blood sugar and ECG.
 - Verify the Maps address and entrance with the client. The profile URL comes from the brief. 
