@@ -4,7 +4,7 @@ Run with Node 24. From this folder run npm ci, npm run build, npm test and npm s
 
 ## Replace or approve
 
-- The supplied doctor photo is in src/static/dr-divya.png. The supplied purple and green logo is in assets/brand.png. The build generates the wordmark and browser icon. Approve or replace the AI-adjusted clinic photograph, particularly its lettering.
+- The supplied doctor photo is in src/static/dr-divya.png. The supplied blue and green artwork is in assets/clinic-logo.png. The build generates the wordmark and browser icon. Approve or replace the AI-adjusted clinic photograph, particularly its lettering.
 - Confirm spelling of Dr. Divya Dhathri, MBBS, MD and general physician designation. Supply final bio, college, graduation, experience, registration, certifications and achievements where applicable. Empty fields stay hidden.
 - Supply phone including country code, WhatsApp digits including country code without +, email, and approved enquiry destination. No phone or inbox has been invented. Floating contact controls appear once both numbers exist.
 - Clinic hours are 10 am to 8 pm daily.

@@ -29,12 +29,12 @@ function playOpening() {
   move(opening.querySelector("path"), { strokeDashoffset: [1, 0] }, 680, 0, "ease-in-out");
   move(get("pulse"), { opacity: [1, 0] }, 180, 560);
   move(get("opening-mark"), [
-    { opacity: 0, transform: "translateX(37.5%) scale(.84)" },
-    { opacity: 1, transform: "translateX(37.5%)", offset: .35 },
+    { opacity: 0, transform: "translateX(34.4%) scale(.84)" },
+    { opacity: 1, transform: "translateX(34.4%)", offset: .35 },
     { opacity: 1, transform: "none" },
   ], 610, 535);
   move(get("opening-name"), {
-    clipPath: ["inset(0 75% 0 25%)", "inset(0 0 0 25%)"],
+    clipPath: ["inset(0 68% 0 32%)", "inset(0 0 0 32%)"],
     opacity: [0, 1],
   }, 440, 770);
   move(get("curtain"), { opacity: [1, 0] }, 440, 1480, "ease-in-out");

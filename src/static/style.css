@@ -2789,6 +2789,8 @@ footer a {
   letter-spacing: -.02em;
   min-height: 1.4em;
 }
+.site-header .brand img, .doctor-badge img { mix-blend-mode: multiply; }
+.footer-brand .brand { background: white; padding: .5rem .75rem; border-radius: .65rem; }
 .footer-brand img {
   width: 100%;
   height: auto;
@@ -3197,7 +3199,7 @@ footer .legal a:after {left:1.6em}
 #opening-logo {
   position: absolute;
   width: min(68vw, 345px);
-  aspect-ratio: 2068 / 510;
+  aspect-ratio: 1080 / 300;
   inset: 0;
   margin: auto;
 }
@@ -3208,10 +3210,10 @@ footer .legal a:after {left:1.6em}
   mix-blend-mode: multiply;
 }
 #opening-mark {
-  clip-path: inset(0 75% 0 0);
-  transform-origin: 12.5% 50%;
+  clip-path: inset(0 68% 0 0);
+  transform-origin: 15.6% 50%;
 }
-#opening-name { clip-path: inset(0 0 0 25%); }
+#opening-name { clip-path: inset(0 0 0 32%); }
 body:has(#opening:not([hidden])) .site-header .brand img { opacity: 0; }
 @media print {
   #opening { display: none; }

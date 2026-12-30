@@ -68,7 +68,7 @@ const menu = (path: string) =>
     .join("");
 const brand = link(
   "/",
-  `<img src="/logo.svg" width="2068" height="510" alt="${c.name}">`,
+  `<img src="/logo.svg?v=5" width="1080" height="300" alt="${c.name}">`,
   "",
   "brand",
 );
@@ -94,7 +94,7 @@ const opening = `<div id="opening" hidden aria-hidden="true">
 <path pathLength="1" stroke="url(#beat)" d="M2 55H148 Q156 55 162 48 T177 55H199L210 69 226 8 241 97 254 45 262 55H283 Q291 55 299 46 T318 55H458"/>
 </svg>
 </div>
-<div id="opening-logo"><img id="opening-mark" src="/logo.svg" alt="Dr. Divya’s Polyclinic"><img id="opening-name" src="/logo.svg" alt=""></div>
+<div id="opening-logo"><img id="opening-mark" src="/logo.svg?v=5" alt="Dr. Divya’s Polyclinic"><img id="opening-name" src="/logo.svg?v=5" alt=""></div>
 </div>`;
 const siteHeader = (path: string) => `<header class="site-header"><div class="wrap">
 ${brand}
@@ -132,7 +132,7 @@ const hero = `<section class="welcome" aria-labelledby="welcome-title">
 ${btn("/book", "Book an Appointment" + arrow, "CalendarCheck")}
 ${btn(visitUrl(1), "Consult Online", "Video", "outline")}
 </div></div>
-<a class="doctor-badge" href="/doctor"><img src="/symbol.svg" width="54" height="54" alt=""><span><strong>${c.doctor}</strong>${c.degree}<br>${c.role}</span></a>
+<a class="doctor-badge" href="/doctor"><img src="/symbol.svg?v=5" width="54" height="54" alt=""><span><strong>${c.doctor}</strong>${c.degree}<br>${c.role}</span></a>
 <div class="care-links">
 ${link(visitUrl(0), "<span>General<br>Consultation</span>", "Stethoscope")}
 ${link(visitUrl(2), "<span>Health<br>Check-ups</span>", "HeartPulse")}
@@ -370,7 +370,7 @@ const contactIcons = `<div class="contact-icons">
 const footer = `<footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="/"><img src="/footer-logo.svg" width="2068" height="510" alt="${c.name}"></a>
+      <a class="brand" href="/"><img src="/logo.svg?v=5" width="1080" height="300" alt="${c.name}"></a>
       <p>General medicine for Hanamkonda, Warangal and Kazipet.</p>
     </div>
     <div class="footer-links">${menu("")}</div>
@@ -400,7 +400,7 @@ for (const [path, [title, body]] of Object.entries(pages)) {
     ", Hanamkonda. Explore consultations and directions for patients in Warangal and Kazipet.";
   save(
     path === "/" ? "index.html" : path.slice(1) + ".html",
-    `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | ${c.name}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${title} | ${c.name}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}/${c.exterior}">${live ? "" : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#07599B"><link rel="icon" href="/symbol.svg"><link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=4"><script defer src="/app.js?v=3"></script><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalClinic", name: c.name, logo: origin + "/logo.svg", address: c.address, url: origin, hasMap: c.maps })}</script></head><body>
+    `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | ${c.name}</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${title} | ${c.name}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}/${c.exterior}">${live ? "" : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#07599B"><link rel="icon" href="/symbol.svg?v=5"><link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=5"><script defer src="/app.js?v=5"></script><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalClinic", name: c.name, logo: origin + "/logo.svg?v=5", address: c.address, url: origin, hasMap: c.maps })}</script></head><body>
  <a class="skip" href="#main">Skip to content</a>${siteHeader(path)}
  <main id="main" class="${path === "/" ? "homepage" : "inner-page"}">${body.startsWith("<") ? body : intro(title,title,body,"")}</main>
  ${contactIcons}${footer}${path === "/" ? opening : ""}</body></html>`,
