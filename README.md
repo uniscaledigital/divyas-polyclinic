@@ -2,6 +2,8 @@
 
 Responsive clinic website for Hanamkonda. TypeScript builds static pages. The local server and Vercel share an appointment enquiry handler.
 
+[View website](https://divyas-polyclinic.vercel.app) · [Uni Scale Digital](https://github.com/uniscaledigital)
+
 ## Local development
 
 Use Node.js 24 and run these commands from the repository root.
